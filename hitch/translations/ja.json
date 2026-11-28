@@ -1222,5 +1222,6 @@
   "From OpenStreetMap, not checked for hitchhiking.": "OpenStreetMapより。ヒッチハイク向けかどうかは未確認。",
   "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "このルート上のkm {km}地点。ドライバーが次の停車地より手前で降りる場合は、ここで降ろしてもらいましょう：給油所や休憩所で降ろしてもらった人は、次の乗車机会を約1.6倍の頻度で得られました。",
   "Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.": "TrustrootsのプロフィールにHitchwiki Mapsの名前（{name}）を追加すると、Trustrootsのホストがあなたのヒッチハイク記録を見て招待できるようになります。",
-  "Add it on Trustroots": "Trustrootsで追加する"
+  "Add it on Trustroots": "Trustrootsで追加する",
+  "Hitchhiking law in {state}": "{state}のヒッチハイクに関する法律"
 }

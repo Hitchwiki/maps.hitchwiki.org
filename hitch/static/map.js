@@ -1713,6 +1713,63 @@ async function loadSpotWikiExcerpt(marker, container, url) {
   }
 }
 
+// --- US state hitchhiking law on the spot sheet (#1738) -----------------------
+// Hitchhiking legality in the US is set per state, and the country-level sheet can
+// only say "it depends". show.py now stores a US spot's state (geonames admin1, e.g.
+// "Oregon") in its per-spot file; Hitchwiki's state articles almost all carry a
+// top-level "Law" (or "Laws") section, which we quote verbatim -- no authored text.
+// Titles where Hitchwiki's article name differs from the geonames state name:
+const US_STATE_WIKI_TITLE_ALIASES = {
+  Georgia: "Georgia (United States)",
+  "New York": "New York State",
+  Washington: "Washington (State)",
+};
+// New Jersey and New York State use "Legality of Hitchhiking" instead of "Law".
+const STATE_LAW_HEADINGS = new Set(["law", "laws", "legality", "legality of hitchhiking"]);
+const spotStateLawCache = new Map(); // state -> { html, title, anchor } (null = nothing to show)
+
+async function loadSpotStateLaw(marker, container, state) {
+  let entry = spotStateLawCache.get(state);
+  const fresh = entry === undefined;
+  if (fresh) {
+    entry = null;
+    const title = US_STATE_WIKI_TITLE_ALIASES[state] || state;
+    try {
+      const data = await fetch(countryWikiApi(title, "&prop=sections")).then((r) => r.json());
+      const sections = (data && data.parse && data.parse.sections) || [];
+      const match = sections.find(
+        (s) => s.toclevel === 1 && s.line && STATE_LAW_HEADINGS.has(s.line.trim().toLowerCase())
+      );
+      if (match) {
+        const resolved = data.parse.title || title;
+        const wt = await fetch(countryWikiApi(resolved, "&prop=wikitext&section=" + match.index)).then((r) => r.json());
+        const wikitext = wt && wt.parse && wt.parse.wikitext && wt.parse.wikitext["*"];
+        const html = wikitext ? renderCountryWikitext(substituteWikiPageName(wikitext, resolved)) : "";
+        if (html) entry = { html, title: resolved, anchor: match.anchor };
+      }
+    } catch (e) {
+      console.warn("Could not load Hitchwiki state law section:", e);
+    }
+    spotStateLawCache.set(state, entry);
+  }
+  if (!entry || !active || active[0] !== marker) return;
+  const link = countryWikiLink(entry.title) + (entry.anchor ? "#" + encodeURIComponent(entry.anchor) : "");
+  container.innerHTML = `<div class="spot-state-law-label">⚖️ ${tr("Hitchhiking law in {state}", { state: escapeHtml(state) })}</div>
+    <div class="spot-wiki-excerpt-text">${entry.html}</div><p class="spot-wiki-excerpt-source">${tr(
+      "Text from {link}, licensed {license}.",
+      {
+        link: `<a id="spot-state-law-link" href="${link}" target="_blank" rel="noopener">Hitchwiki: ${escapeHtml(entry.title)}</a>`,
+        license: `<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA</a>`,
+      },
+    )}</p>`;
+  container.hidden = false;
+  const stateLawLink = $$("#spot-state-law-link");
+  if (stateLawLink) stateLawLink.onclick = () => hmTrack("state_legality_clicked", { state });
+  // Same exposure rule as spot_wiki_excerpt_shown: counted once per state per page
+  // load, not on every filter re-render. Only the state name -- no spot id.
+  if (fresh) hmTrack("state_legality_shown", { state });
+}
+
 // Open the country info sheet for `name` (invoked from navigate() via #country/<name>).
 async function openCountrySheet(name) {
   clear();
@@ -3654,6 +3711,10 @@ function summaryText(data, hists = { wait: null, distance: null }) {
   const spotWikiExcerpt = data.hitchwiki_article || data.hitchwiki_map
     ? `<div id="spot-wiki-excerpt" class="spot-wiki-excerpt"></div>`
     : '';
+  // #1738: filled asynchronously by loadSpotStateLaw (see applySpotRideFilter).
+  const spotStateLaw = data.country === "US" && data.admin1
+    ? `<div id="spot-state-law" class="spot-wiki-excerpt spot-state-law" hidden></div>`
+    : '';
 
   // #202 / EXP-432: the most recent ride comment that says how someone *reached*
   // this spot (which bus, which station, where to walk from) -- surfaced verbatim
@@ -3738,7 +3799,7 @@ function summaryText(data, hists = { wait: null, distance: null }) {
     ${spotHistogramMarkup(scaleHistToDisplay(hists.distance), "spot-distance-hist", distanceUnitLabel())}
     ${data.people ? `<div class="spot-people">${tr("At least {n} people have logged a ride here", { n: data.people })}</div>` : ''}
     ${lastConfirmed ? `<div class="spot-last-confirmed">${tr("Last confirmed: {date}", { date: lastConfirmed })}</div>` : ''}
-    ${osmLink}${carPoolingLink}${fuelLink}${hitchwikiLink}${hitchwikiMapLink}${hitchwikiNearbyLink}${hitchwikiGapPrompt}${exitCount}${spotWikiExcerpt}${accessHint}${countryContact}`;
+    ${osmLink}${carPoolingLink}${fuelLink}${hitchwikiLink}${hitchwikiMapLink}${hitchwikiNearbyLink}${hitchwikiGapPrompt}${exitCount}${spotWikiExcerpt}${spotStateLaw}${accessHint}${countryContact}`;
 }
 
 async function handleMarkerClick(marker, point, e) {
@@ -3895,6 +3956,8 @@ function applySpotRideFilter(marker) {
   const spotWikiUrl = data.hitchwiki_article || data.hitchwiki_map;
   const spotWikiContainer = $$("#spot-wiki-excerpt");
   if (spotWikiUrl && spotWikiContainer) loadSpotWikiExcerpt(marker, spotWikiContainer, spotWikiUrl);
+  const spotStateLawContainer = $$("#spot-state-law");
+  if (spotStateLawContainer && data.admin1) loadSpotStateLaw(marker, spotStateLawContainer, data.admin1);
 
   // "Nearest Hitchwiki article (~N km)" link (EXP-352). Bind the click here, not in
   // handleMarkerClick: the link's markup is part of summaryText, which renderSpotSummary

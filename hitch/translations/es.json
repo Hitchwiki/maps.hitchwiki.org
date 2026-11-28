@@ -1222,5 +1222,6 @@
   "From OpenStreetMap, not checked for hitchhiking.": "De OpenStreetMap, sin verificar para hacer autoestop.",
   "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "km {km} en esta ruta. Si tu conductor se desvía antes de la siguiente parada, pide que te dejen aquí: a quienes los dejan en gasolineras y áreas de descanso les consiguen el siguiente viaje aproximadamente 1,6 veces más a menudo.",
   "Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.": "Los anfitriones de Trustroots pueden ver tus viajes e invitarte si añades tu nombre de Hitchwiki Maps ({name}) a tu perfil de Trustroots.",
-  "Add it on Trustroots": "Añádelo en Trustroots"
+  "Add it on Trustroots": "Añádelo en Trustroots",
+  "Hitchhiking law in {state}": "Ley sobre el autostop en {state}"
 }

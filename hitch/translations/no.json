@@ -1222,5 +1222,6 @@
   "From OpenStreetMap, not checked for hitchhiking.": "Fra OpenStreetMap, ikke sjekket for haiking.",
   "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "km {km} på denne ruten. Hvis sjåføren din kjører av før neste stopp, be om å bli sluppet av her: folk som slippes av på bensinstasjoner og rasteplasser fikk neste tur omtrent 1,6 ganger så ofte.",
   "Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.": "Verter på Trustroots kan se turene dine og invitere deg hvis du legger til Hitchwiki Maps-navnet ditt ({name}) i Trustroots-profilen din.",
-  "Add it on Trustroots": "Legg det til på Trustroots"
+  "Add it on Trustroots": "Legg det til på Trustroots",
+  "Hitchhiking law in {state}": "Lover om haiking i {state}"
 }

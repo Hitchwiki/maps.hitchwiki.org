@@ -1214,6 +1214,7 @@ body.spots-loaded.has-start-bar:not(.inride-active) .leaflet-bottom.leaflet-righ
   padding-top: 0.75rem;
   border-top: 1px solid #eee;
 }
+.sidebar.show-spot .spot-state-law-label,
 .sidebar.show-spot .spot-access-hint-label {
   font-weight: 600;
   color: #222;
