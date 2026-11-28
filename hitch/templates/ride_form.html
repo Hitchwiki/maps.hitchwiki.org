@@ -607,22 +607,38 @@
 <script src="{{ asset_url('/static/signal_country.js') }}"></script>
 <script>
     // maps#732: in Kazakhstan and Kyrgyzstan drivers are stopped with a downward hand wave, not a thumb.
-    // Relabel the "thumb" chip when the pickup lies there; the stored code stays "thumb". The pickup
-    // fields are set by property assignment (no change event), so poll them.
+    // When the pickup lies there the "thumb" chip becomes a hand-wave chip and stores the data
+    // standard's own "waving" method, so the gesture is tracked in the data, not just in the label.
+    // The pickup fields are set by property assignment (no change event), so poll them.
     (function () {
         const THUMB = {{ ("👍 " ~ t("Thumb"))|tojson }};
         const WAVE = {{ ("🫳 " ~ t("Hand wave"))|tojson }};
         let last = null;
+        function apply(chip, wave) {
+            const from = wave ? "thumb" : "waving", to = wave ? "waving" : "thumb";
+            chip.textContent = wave ? WAVE : THUMB;
+            chip.dataset.code = to;
+            // Carry an already-made choice across (incl. an edited ride's prefilled "waving").
+            const hidden = document.getElementById("signal");
+            if (!hidden) return;
+            const codes = hidden.value ? hidden.value.split(",") : [];
+            const i = codes.indexOf(from);
+            if (i !== -1) {
+                if (codes.includes(to)) codes.splice(i, 1); else codes[i] = to;
+                hidden.value = codes.join(",");
+            }
+            chip.classList.toggle("inr-optchip--on", codes.includes(to));
+        }
         function sync() {
-            const chip = document.querySelector('#signal-chips .inr-optchip[data-code="thumb"]');
+            const chip = document.querySelector('#signal-chips .inr-optchip[data-code="thumb"], #signal-chips .inr-optchip[data-code="waving"]');
             const la = document.getElementById("pickup_lat"), lo = document.getElementById("pickup_lon");
             if (!chip || !la || !lo || !window.SignalCountry) return;
             const key = la.value + "," + lo.value;
             if (key === last) return;
             last = key;
-            if (!la.value || !lo.value) { chip.textContent = THUMB; return; }
+            if (!la.value || !lo.value) { apply(chip, false); return; }
             window.SignalCountry.isHandWaveAt(la.value, lo.value).then(function (yes) {
-                if (key === last) chip.textContent = yes ? WAVE : THUMB;
+                if (key === last) apply(chip, yes);
             });
         }
         document.addEventListener("DOMContentLoaded", function () { sync(); setInterval(sync, 1000); });

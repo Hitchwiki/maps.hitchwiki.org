@@ -20,8 +20,8 @@ var $$ = (e) => document.querySelector(e);
 // parameter name (e.g. the wiki-text renderer's `t = t.replace(...)` pipeline),
 // and shadowing a one-letter global there would be an easy, silent bug.
 // maps#732: in these countries drivers are flagged with a palm-down hand wave, not a
-// thumb. The ride form only offers "thumb" as the hand-signal code, so rides logged
-// there carry "thumb" for what was really a wave; show it as the wave.
+// thumb. Rides logged there before 2026-11-28 carry "thumb" for what was really a
+// wave, so show it as the wave; newer ones store the data standard's "waving".
 const HAND_WAVE_COUNTRIES = new Set(["KZ", "KG"]);
 
 function tr(text, vars) {

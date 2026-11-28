@@ -1,8 +1,8 @@
 """maps#732: the emoji after a review's wait time ("wait: 10 min 👍").
 
 In Kazakhstan and Kyrgyzstan drivers are stopped with a downward hand wave, not a
-thumb. The stored method stays ``thumb`` (filters and statistics are unchanged);
-only the symbol shown in a review line becomes 🫳 there. Keep the country set
+thumb. Rides logged there since 2026-11-28 store the standard's ``waving`` method;
+older ones stay ``thumb`` and only the symbol shown in a review line becomes 🫳. Keep the country set
 in sync with ``HAND_WAVE_COUNTRIES`` in static/map.js.
 
 Split out of show.py so it can be imported and tested (show.py does all its work
@@ -15,7 +15,7 @@ HAND_WAVE_COUNTRIES = frozenset({"KZ", "KG"})
 # nightly build does not pay for a lookup on every ride in the world.
 _HAND_WAVE_BOX = (39.0, 56.0, 46.0, 88.0)  # lat_min, lat_max, lon_min, lon_max
 
-SYMBOLS = {"asking": "💬", "sign": "🪧", "thumb": "👍"}
+SYMBOLS = {"asking": "💬", "sign": "🪧", "thumb": "👍", "waving": "🫳"}
 
 
 def signal_symbols(approaches, hand_wave=False):

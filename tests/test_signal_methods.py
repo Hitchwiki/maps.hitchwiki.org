@@ -39,3 +39,13 @@ def test_unsolicited_is_carried_through(monkeypatch):
 
 def test_empty_signal_produces_no_signals(monkeypatch):
     assert _record([], monkeypatch).signals is None
+
+
+def test_waving_is_carried_through(monkeypatch):
+    # maps#732: the KZ/KG hand-wave chip stores the data standard's own "waving" method.
+    record = _record(["waving", "sign"], monkeypatch)
+    assert record.signals[0].methods == ["waving", "sign"]
+
+
+def test_legacy_single_waving_string_maps():
+    assert publish_ride.map_signal("waving").methods == ["waving"]
