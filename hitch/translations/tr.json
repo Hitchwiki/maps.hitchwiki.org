@@ -1220,5 +1220,7 @@
   "{name}, km {km} along the road": "{name}, yol üzerinde km {km}",
   "First exit or service area on the road out of A.": "A'dan çıkışta ilk çıkış veya dinlenme tesisi.",
   "From OpenStreetMap, not checked for hitchhiking.": "OpenStreetMap'ten alındı, otostop için kontrol edilmedi.",
-  "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "Bu rotada km {km}. Şoförünüz bir sonraki duraktan önce sapacaksa burada inmenizi isteyin: yakıt ve mola yerlerinde bırakılan yolcular bir sonraki araca yaklaşık 1,6 kat daha sık binme fırsatı buldu."
+  "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "Bu rotada km {km}. Şoförünüz bir sonraki duraktan önce sapacaksa burada inmenizi isteyin: yakıt ve mola yerlerinde bırakılan yolcular bir sonraki araca yaklaşık 1,6 kat daha sık binme fırsatı buldu.",
+  "Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.": "Trustroots profilinize Hitchwiki Maps adınızı ({name}) eklerseniz, Trustroots ev sahipleri yolculuklarınızı görebilir ve sizi davet edebilir.",
+  "Add it on Trustroots": "Trustroots'ta ekle"
 }

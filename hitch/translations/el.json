@@ -1220,5 +1220,7 @@
   "{name}, km {km} along the road": "{name}, χλμ {km} κατά μήκος του δρόμου",
   "First exit or service area on the road out of A.": "Πρώτη έξοδος ή περιοχή εξυπηρέτησης στον δρόμο που βγαίνει από το A.",
   "From OpenStreetMap, not checked for hitchhiking.": "Από το OpenStreetMap, χωρίς έλεγχο για οτοστόπ.",
-  "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "χλμ {km} σε αυτή τη διαδρομή. Αν ο οδηγός σας στρίψει πριν την επόμενη στάση, ζητήστε να κατέβετε εδώ: όσοι αφήνονται σε πρατήρια καυσίμων και στάσεις ανάπαυσης βρίσκουν την επόμενη διαδρομή περίπου 1,6 φορές συχνότερα."
+  "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "χλμ {km} σε αυτή τη διαδρομή. Αν ο οδηγός σας στρίψει πριν την επόμενη στάση, ζητήστε να κατέβετε εδώ: όσοι αφήνονται σε πρατήρια καυσίμων και στάσεις ανάπαυσης βρίσκουν την επόμενη διαδρομή περίπου 1,6 φορές συχνότερα.",
+  "Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.": "Οι οικοδεσπότες στο Trustroots μπορούν να δουν τις διαδρομές σας και να σας προσκαλέσουν, αν προσθέσετε το όνομά σας στο Hitchwiki Maps ({name}) στο προφίλ σας στο Trustroots.",
+  "Add it on Trustroots": "Προσθέστε το στο Trustroots"
 }

@@ -701,6 +701,8 @@ SOURCE_STRINGS = [
     "On Hitchwiki:",
     "Only affects how distances are shown to you. Not shown on your public profile.",
     "On Trustroots:",
+    "Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.",
+    "Add it on Trustroots",
     "optional",
     "Overall contributions",
     "partners",

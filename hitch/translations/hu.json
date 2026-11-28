@@ -1220,5 +1220,7 @@
   "{name}, km {km} along the road": "{name}, {km}. km-nél az út mentén",
   "First exit or service area on the road out of A.": "Az első lehajtó vagy pihenőhely A-ból kifelé menő úton.",
   "From OpenStreetMap, not checked for hitchhiking.": "OpenStreetMapről származik, stoppolás szempontjából nincs ellenőrizve.",
-  "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "{km}. km-nél ezen az útvonalon. Ha a sofőröd a következő megálló előtt letér, kérj itt kiszállást: akik benzinkútnál vagy pihenőhelyen szálltak ki, körülbelül 1,6-szor olyan gyakran kaptak következő fuart."
+  "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "{km}. km-nél ezen az útvonalon. Ha a sofőröd a következő megálló előtt letér, kérj itt kiszállást: akik benzinkútnál vagy pihenőhelyen szálltak ki, körülbelül 1,6-szor olyan gyakran kaptak következő fuart.",
+  "Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.": "A Trustroots vendéglátói látják az utazásaidat és meghívhatnak, ha hozzáadod a Hitchwiki Maps-nevedet ({name}) a Trustroots-profilodhoz.",
+  "Add it on Trustroots": "Add hozzá a Trustrootson"
 }

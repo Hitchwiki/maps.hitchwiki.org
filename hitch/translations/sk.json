@@ -1220,5 +1220,7 @@
   "{name}, km {km} along the road": "{name}, km {km} po ceste",
   "First exit or service area on the road out of A.": "Prvé odbočenie alebo odpočívadlo na ceste z A.",
   "From OpenStreetMap, not checked for hitchhiking.": "Z OpenStreetMap, nebolo overené pre stopovanie.",
-  "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "km {km} na tejto trase. Ak váš vodič zbočí skôr ako ďalšia zastávka, požiadajte, aby vás tu vysadil: ľudia vysadení na čerpacích a odpočívých miestach dostali ďalšie jazdy približne 1,6-krát častejšie."
+  "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "km {km} na tejto trase. Ak váš vodič zbočí skôr ako ďalšia zastávka, požiadajte, aby vás tu vysadil: ľudia vysadení na čerpacích a odpočívých miestach dostali ďalšie jazdy približne 1,6-krát častejšie.",
+  "Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.": "Hostitelia na Trustroots uvidia vaše jazdy a môžu vás pozvať, ak si do profilu na Trustroots pridáte svoje meno z Hitchwiki Maps ({name}).",
+  "Add it on Trustroots": "Pridať na Trustroots"
 }

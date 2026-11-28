@@ -1220,5 +1220,7 @@
   "{name}, km {km} along the road": "{name}, km {km} de-a lungul drumului",
   "First exit or service area on the road out of A.": "Prima ieșire sau prima zonă de servicii pe drumul dinspre A.",
   "From OpenStreetMap, not checked for hitchhiking.": "De la OpenStreetMap, nu a fost verificat pentru autostop.",
-  "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "km {km} pe această rută. Dacă șoferul tău coboară înainte de următoarea oprire, cere să fii lăsat aici: cei lăsați la benzinării și locuri de odihnă au primit o nouă cursă de aproximativ 1,6x mai des."
+  "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "km {km} pe această rută. Dacă șoferul tău coboară înainte de următoarea oprire, cere să fii lăsat aici: cei lăsați la benzinării și locuri de odihnă au primit o nouă cursă de aproximativ 1,6x mai des.",
+  "Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.": "Gazdele de pe Trustroots îți pot vedea călătoriile și te pot invita dacă adaugi numele tău de pe Hitchwiki Maps ({name}) în profilul tău Trustroots.",
+  "Add it on Trustroots": "Adaugă-l pe Trustroots"
 }
