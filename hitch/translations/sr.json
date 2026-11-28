@@ -1220,5 +1220,7 @@
   "{name}, km {km} along the road": "{name}, km {km} duž puta",
   "First exit or service area on the road out of A.": "Prvi izlaz ili odmorište na putu iz A.",
   "From OpenStreetMap, not checked for hitchhiking.": "Sa OpenStreetMap-a, nije provereno za autostop.",
-  "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "km {km} na ovoj ruti. Ako se vozač isključuje pre sledeće stanice, zamolite ga da vas ostavi ovde: putnici ostavljeni na benzinskim stanicama i odmorištima dobili su sledeću vožnju oko 1.6 puta češće."
+  "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "km {km} na ovoj ruti. Ako se vozač isključuje pre sledeće stanice, zamolite ga da vas ostavi ovde: putnici ostavljeni na benzinskim stanicama i odmorištima dobili su sledeću vožnju oko 1.6 puta češće.",
+  "Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.": "Domaćini na Trustroots-u mogu da vide vaše vožnje i da vas pozovu ako svoje ime sa Hitchwiki Maps-a ({name}) dodate u svoj Trustroots profil.",
+  "Add it on Trustroots": "Dodajte ga na Trustroots"
 }

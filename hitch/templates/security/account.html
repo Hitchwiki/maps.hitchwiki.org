@@ -214,6 +214,12 @@ document.addEventListener("DOMContentLoaded", function () {
 {% if current_place %}{{ t("Currently in {place}", place=current_place) }}{% if user.current_location_updated_at %} <span class="profile-updated">({{ t("updated {date}", date=user.current_location_updated_at.strftime("%Y-%m-%d")) }})</span>{% endif %}<br>{% endif %}
 {% if escaped_hitchwiki_username %}{{ t("On Hitchwiki:") }} <a href="https://hitchwiki.org/en/User:{{ escaped_hitchwiki_username }}">{{ escaped_hitchwiki_username }}</a><br>{% endif %}
 {% if escaped_trustroots_username %}{{ t("On Trustroots:") }} <a href="https://www.trustroots.org/profile/{{ escaped_trustroots_username }}">{{ escaped_trustroots_username }}</a><br>{% endif %}
+{% if is_me or (current_user.is_authenticated and current_user.id == user.id) %}
+{# maps#465: Trustroots' Hitchhikers circle links ride popups to maps accounts, and a
+   Trustroots profile can list its maps name (Networks -> maps.hitchwiki.org/account/).
+   Only the owner sees this; it changes nothing on either site by itself. #}
+{% include "_trustroots_maps_hint.html" with context %}
+{% endif %}
 {% if profile_links %}
 {# rel="me" lets Mastodon verify the link back to this profile; nofollow/ugc because the
    URLs are user-supplied. #}

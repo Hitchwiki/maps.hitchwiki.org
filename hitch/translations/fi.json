@@ -1220,5 +1220,7 @@
   "{name}, km {km} along the road": "{name}, km {km} tien varrella",
   "First exit or service area on the road out of A.": "Ensimmäinen liittymä tai huoltoasema tiellä A:sta ulos.",
   "From OpenStreetMap, not checked for hitchhiking.": "OpenStreetMapista, ei tarkistettu liftauksen kannalta.",
-  "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "km {km} tällä reitillä. Jos kuljettajasi kääntyy pois ennen seuraavaa pysähtymistä, pyydä päästämään pois täällä: polttoaine- ja taukopaikoilla pois päästetyt saivat seuraavan kyydin noin 1,6 kertaa useammin."
+  "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "km {km} tällä reitillä. Jos kuljettajasi kääntyy pois ennen seuraavaa pysähtymistä, pyydä päästämään pois täällä: polttoaine- ja taukopaikoilla pois päästetyt saivat seuraavan kyydin noin 1,6 kertaa useammin.",
+  "Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.": "Trustrootsin majoittajat näkevät kyytisi ja voivat kutsua sinut, jos lisäät Hitchwiki Maps -nimesi ({name}) Trustroots-profiiliisi.",
+  "Add it on Trustroots": "Lisää se Trustrootsiin"
 }

@@ -1,0 +1,12 @@
+{# maps#465: invite a hitchhiker to add their Hitchwiki Maps name to their Trustroots
+   profile (Networks -> "maps.hitchwiki.org/account/"), so hosts browsing the Trustroots
+   Hitchhikers circle can see their rides and invite them over. Expects `hint_username`
+   (defaults to `user.username`) and `hint_source` ("profile" | "edit"). #}
+{% set _tr_name = (hint_username or user.username) | default("", true) %}
+{% set _tr_source = hint_source | default("profile", true) %}
+<p class="trustroots-maps-hint" style="color:#666; font-size:0.85em;">
+  {{ t("Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.", name=_tr_name) }}
+  <a href="https://www.trustroots.org/profile/edit/networks" target="_blank" rel="noopener"
+     onclick="window.hmTrack &amp;&amp; window.hmTrack('trustroots_maps_link_clicked', {source: '{{ _tr_source }}'})">{{ t("Add it on Trustroots") }}</a>
+</p>
+<script>window.hmTrack && window.hmTrack("trustroots_maps_link_shown", {source: "{{ _tr_source }}"});</script>

@@ -1220,5 +1220,7 @@
   "{name}, km {km} along the road": "{name}, კმ {km} გზის გასწვრივ",
   "First exit or service area on the road out of A.": "პირველი გამოსასვლელი ან მომსახურების ზონა A-დან გამავალ გზაზე.",
   "From OpenStreetMap, not checked for hitchhiking.": "OpenStreetMap-დან, ავტოსადგურებისთვის არ არის შემოწმებული.",
-  "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "კმ {km} ამ მარშრუტზე. თუ თქვენი მძღოლი შემდეგ გაჩერებამდე გადაუხვევს, სთხოვეთ აქ გადმოსვლა: საწვავისა და დასასვენებელ გაჩერებებზე გადმოსულმა მგზავრებმა შემდეგი მანქანა დაახლოებით 1.6-ჯერ უფრო ხშირად დაიჭირეს."
+  "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "კმ {km} ამ მარშრუტზე. თუ თქვენი მძღოლი შემდეგ გაჩერებამდე გადაუხვევს, სთხოვეთ აქ გადმოსვლა: საწვავისა და დასასვენებელ გაჩერებებზე გადმოსულმა მგზავრებმა შემდეგი მანქანა დაახლოებით 1.6-ჯერ უფრო ხშირად დაიჭირეს.",
+  "Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.": "Trustroots-ის მასპინძლები დაინახავენ თქვენს მგზავრობებს და შეძლებენ დაგპატიჟონ, თუ Trustroots-ის პროფილში დაამატებთ თქვენს Hitchwiki Maps-ის სახელს ({name}).",
+  "Add it on Trustroots": "დაამატეთ Trustroots-ზე"
 }

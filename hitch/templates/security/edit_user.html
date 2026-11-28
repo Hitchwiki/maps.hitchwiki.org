@@ -23,6 +23,8 @@
     <p>{{ form.current_country.label }} {{ form.current_country() }}</p>
     <p>{{ form.current_city.label }} {{ form.current_city() }}</p>
     <p>{{ form.trustroots_username.label }} {{ form.trustroots_username() }}</p>
+    {% set hint_source = "edit" %}{% set hint_username = current_user.username %}
+    {% include "_trustroots_maps_hint.html" with context %}
     <fieldset class="profile-links-edit">
       <legend>{{ t("Your profiles elsewhere") }}</legend>
       <p style="color:#666; font-size:0.85em;">{{ t("Up to 5 links, e.g. Instagram, Mastodon, Polarsteps or your own website. They are shown on your public profile.") }}</p>
