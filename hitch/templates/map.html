@@ -52,12 +52,17 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+{# unpkg sometimes fails on mobile networks (js_error "L is not defined", map.js);
+   fall back to the same files served from our own static dir (#1740). #}
+<script>window.L || document.write('<link rel="stylesheet" href="{{ asset_url('/static/vendor/leaflet/leaflet.css') }}"><script src="{{ asset_url('/static/vendor/leaflet/leaflet.js') }}"><\/script>');</script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet-geometryutil@0.10.3/src/leaflet.geometryutil.min.js"
     crossorigin=""></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js" crossorigin=""></script>
+<script>(window.L && L.MarkerClusterGroup) || document.write('<link rel="stylesheet" href="{{ asset_url('/static/vendor/markercluster/MarkerCluster.css') }}"><link rel="stylesheet" href="{{ asset_url('/static/vendor/markercluster/MarkerCluster.Default.css') }}"><script src="{{ asset_url('/static/vendor/markercluster/leaflet.markercluster.js') }}"><\/script>');</script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet-polylinedecorator@1.6.0/dist/leaflet.polylineDecorator.min.js"
     crossorigin=""></script>
 <script src="https://unpkg.com/leaflet-control-geocoder@2.4.0/dist/Control.Geocoder.js" crossorigin=""></script>
+<script>(window.L && L.Control && L.Control.Geocoder) || document.write('<link rel="stylesheet" href="{{ asset_url('/static/vendor/geocoder/Control.Geocoder.css') }}"><script src="{{ asset_url('/static/vendor/geocoder/Control.Geocoder.js') }}"><\/script>');</script>
 {% endblock %}
 
 {% block scripts %}
