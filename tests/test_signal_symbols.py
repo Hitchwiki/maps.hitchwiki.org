@@ -17,6 +17,11 @@ def test_other_methods_unchanged_and_deduplicated():
     assert signal_symbols([{"methods": ["sign"]}, {"methods": ["sign", "asking"]}], hand_wave=True) == "🪧,💬"
 
 
+def test_stored_waving_is_hand_wave_anywhere():
+    # maps#732: rides logged since the chip stores "waving" need no country lookup.
+    assert signal_symbols([{"methods": ["waving"]}]) == "🫳"
+
+
 def test_no_signals():
     assert signal_symbols(None) is None
     assert signal_symbols(float("nan")) is None

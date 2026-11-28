@@ -2302,12 +2302,17 @@
           }
         });
         signalChipsEl.appendChild(chip);
-        // maps#732: in KZ/KG the "thumb" gesture is a hand wave — relabel only, code stays "thumb".
+        // maps#732: in KZ/KG the "thumb" gesture is a downward hand wave. Relabel the chip and
+        // store the data standard's own "waving" method, carrying over a choice already made.
         if (opt.code === "thumb" && window.SignalCountry) {
           const pu = (journeyStore.get() || {}).pickup;
           if (pu && isFinite(pu.lat) && isFinite(pu.lon)) {
             window.SignalCountry.isHandWaveAt(+pu.lat, +pu.lon).then(function (yes) {
-              if (yes) chip.textContent = "🫳 " + T("Hand wave");
+              if (!yes) return;
+              chip.textContent = "🫳 " + T("Hand wave");
+              opt.code = "waving";
+              chip.setAttribute("data-code", "waving");
+              if (signals.delete("thumb")) signals.add("waving");
             });
           }
         }

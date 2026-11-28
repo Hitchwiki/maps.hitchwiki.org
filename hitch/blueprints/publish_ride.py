@@ -76,6 +76,10 @@ def map_signal(signal: str) -> Signal:
         return Signal(
             methods=["unsolicited"],
         )
+    elif signal == "waving":
+        return Signal(
+            methods=["waving"],
+        )
     else:
         return None
 
@@ -223,7 +227,8 @@ def create_record_from_custom_object(custom_object: dict, source: str, license: 
         raw_signal = [raw_signal]
     elif raw_signal is None:
         raw_signal = []
-    method_map = {"sign": "sign", "thumb": "thumb", "ask": "asking", "unsolicited": "unsolicited"}
+    # maps#732: "waving" is the standard's own method for the downward hand wave used in KZ/KG.
+    method_map = {"sign": "sign", "thumb": "thumb", "ask": "asking", "unsolicited": "unsolicited", "waving": "waving"}
     methods = []
     for s in raw_signal:
         m = method_map.get(s)

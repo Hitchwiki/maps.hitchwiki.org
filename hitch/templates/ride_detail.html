@@ -452,7 +452,7 @@ a.hitchhiker-chip:hover { background: #d6dadd; }
         {% if ride.signal_methods %}
         <div class="detail-row">
             <div class="detail-label"><i class="fa fa-hand-paper"></i> {{ t("Signal") }}</div>
-            {% set sig_labels = {"thumb": "👍 " ~ t("Thumb"), "sign": "📝 " ~ t("Sign"), "ask": "🗣 " ~ t("Asking"), "asking": "🗣 " ~ t("Asking"), "unsolicited": "🚗 " ~ t("Driver stopped on their own")} %}
+            {% set sig_labels = {"thumb": "👍 " ~ t("Thumb"), "sign": "📝 " ~ t("Sign"), "ask": "🗣 " ~ t("Asking"), "asking": "🗣 " ~ t("Asking"), "unsolicited": "🚗 " ~ t("Driver stopped on their own"), "waving": "🫳 " ~ t("Hand wave")} %}
             <div class="detail-value">{% for m in ride.signal_methods %}<span class="sig-method" data-code="{{ m }}">{{ sig_labels.get(m, m) }}</span>{% if not loop.last %}, {% endif %}{% endfor %}</div>
         </div>
         {% endif %}
