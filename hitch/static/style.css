@@ -4682,6 +4682,17 @@ a.acct-ride__warn:hover { color: #b98900; }
 }
 
 .rp-went-row { position: fixed; left: 12px; bottom: 124px; z-index: 900; display: flex; gap: 6px; }
+/* #752: the chip (76px) and this row (124px) were placed before the permanent
+   Start Hitchhiking bar existed. That bar sits at --bottom-pane-h + 28px with
+   z-index 2002 and a height that grows when its labels wrap, so both ended up
+   behind it. When the bar is there, stack them on top of its measured height
+   (--inr-start-bar-h, published by inride.js) instead. */
+body.spots-loaded.has-start-bar .rp-resume-chip {
+  bottom: calc(var(--bottom-pane-h, env(safe-area-inset-bottom, 0px)) + 28px + var(--inr-start-bar-h, 52px) + 8px);
+}
+body.spots-loaded.has-start-bar .rp-went-row {
+  bottom: calc(var(--bottom-pane-h, env(safe-area-inset-bottom, 0px)) + 28px + var(--inr-start-bar-h, 52px) + 52px);
+}
 .rp-went-row button {
   padding: 6px 12px; border: 1px solid #188038; border-radius: 999px; background: #fff; color: #188038;
   font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.2);
