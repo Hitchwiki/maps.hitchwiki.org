@@ -375,6 +375,8 @@ def ensure_user_columns(engine):
     with engine.begin() as conn:
         if "recap_email_sent_year" not in existing:
             conn.execute(text("ALTER TABLE user ADD COLUMN recap_email_sent_year INTEGER"))
+        if "season_open_sent_year" not in existing:
+            conn.execute(text("ALTER TABLE user ADD COLUMN season_open_sent_year INTEGER"))
 
 
 def register_commands(app):

@@ -103,6 +103,10 @@ class User(db.Model, fsqla.FsUserMixin):
     # hitch/scripts/send_year_recap_email.py), or NULL if never sent one.
     recap_email_sent_year = db.Column(db.Integer, default=None)
 
+    # Season year of the last "hitchhiking season is starting" notice (one per year, see
+    # hitch/scripts/send_season_open_email.py), or NULL if never sent one.
+    season_open_sent_year = db.Column(db.Integer, default=None)
+
 
 class UserAvatar(db.Model):
     """A registered user's explicit public profile-image choice.

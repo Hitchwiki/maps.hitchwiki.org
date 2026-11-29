@@ -1,0 +1,17 @@
+{% set ref = "season-email" %}Hi {{ name }},
+
+Hitchhiking season {{ year }} is starting. Your {{ last_year }} rides are still on the map.
+
+Open the map: https://maps.hitchwiki.org/?ref={{ ref }}
+Your {{ last_year }} recap: https://maps.hitchwiki.org/insights/{{ username|urlencode }}/{{ last_year }}?ref={{ ref }}
+
+When you are on the road again, add your first ride of {{ year }}.
+
+Safe travels and happy hitchhiking!
+The Hitchwiki team
+
+--
+You receive this because you signed up at maps.hitchwiki.org. You can turn off
+emails any time on your profile settings page: https://maps.hitchwiki.org/edit-user
+
+Hitchwiki — the hitchhiker's guide to hitchhiking — https://hitchwiki.org
