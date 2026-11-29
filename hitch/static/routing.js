@@ -384,7 +384,9 @@
   }
 
   const photon = (typeof L !== "undefined" && L.Control && L.Control.Geocoder)
-    ? L.Control.Geocoder.photon() : null;
+    // #1708/#1794: Photon's "default" language sent "Rome"/"Zurich" to US villages; de/fr/it
+    // localise, everything else resolves best in English.
+    ? L.Control.Geocoder.photon({ geocodingQueryParams: { lang: ["de", "fr", "it"].includes(window.__LANG__) ? window.__LANG__ : "en" } }) : null;
 
   function fmtTime(min) {
     min = Math.round(min);
