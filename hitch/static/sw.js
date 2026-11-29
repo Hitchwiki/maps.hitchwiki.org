@@ -2,11 +2,27 @@
 const cacheName = 'hitchhiking-map-v1';
 // List the files to precache
 const TWM = 'https://tinyworldmap.com/dist/tiny-world-all-10000.json';
-const precacheResources = ['/', '/light.html', '/static/icon.png', '/favicon.ico', 'https://a.tile.openstreetmap.org/0/0/0.png',TWM];
+const precacheResources = ['/', '/light.html', '/static/icon.png', '/favicon.ico', 'https://a.tile.openstreetmap.org/0/0/0.png'];
 const REGEXP = /tile\.openstreetmap\.org\/(?<z>\d+)\/(?<x>\d+)\/(?<y>\d+)/
 // Downloads that must bypass the cache entirely — see the fetch handler.
 const NEVER_CACHE = /\/(spots\.gpx|me\/rides\.(gpx|json))(\?|$)/
 const TILESIZE = 256
+// What the offline copy may keep (#1684). The worker was dormant until the TWM install fix,
+// so the put() below had never run in production; switching it on must not store per-user
+// pages or account actions on a possibly shared phone. Never cached: logged-in views, GET
+// actions (follow, like, claim, delete...), beacons and username lookups. Cross-origin
+// responses are cached only for the CDN scripts the map page loads.
+const PRIVATE_PATH = /^(\/[a-z]{2})?\/(me|me\.json|messages|notifications|my-rides|dashboard|insights|edit-user|edit-trip|delete-|accept-|reject-|claim-|like-ride|follow|unfollow|push|log-|login|logout|register|user$|api\/invite-code|pending_rides|is_username_used|search_usernames|ride-image|auto-trip|create-trip|save-trip|report-|comment-ride)/
+const CDN_HOSTS = ['unpkg.com', 'cdn.jsdelivr.net']
+
+function shouldCache(request, response) {
+    if (!response || response.ok === false || response.status === 206) return false
+    let url
+    try { url = new URL(request.url) } catch (e) { return false }
+    if (url.hostname !== self.location.hostname)
+        return CDN_HOSTS.includes(url.hostname)
+    return !PRIVATE_PATH.test(url.pathname)
+}
 // A roadside signal that connects but never answers is worse than no signal: a
 // bare fetch() has no timeout, so the page hangs indefinitely instead of falling
 // back to the copy already in the cache. Race every network read against this.
@@ -25,7 +41,13 @@ function fetchWithTimeout(request, ms) {
 // When the service worker is installing, open the cache and add the precache resources to it
 self.addEventListener('install', (event) => {
     console.log('Service worker install event!');
-    event.waitUntil(caches.open(cacheName).then((cache) => cache.addAll(precacheResources)));
+    // addAll is all-or-nothing: tinyworldmap.com (TWM) no longer resolves, and one failed URL
+    // made the whole install fail, so this worker never became active. Precache the
+    // essentials atomically and TWM best-effort (offline tile fallback only).
+    event.waitUntil(caches.open(cacheName).then(async (cache) => {
+        await cache.addAll(precacheResources);
+        await cache.add(TWM).catch(() => {});
+    }));
 });
 
 function drawPlaces(tile, coords, places, opts) {
@@ -194,8 +216,9 @@ self.addEventListener('fetch', (event) => {
             try {
                 const fetchedResponse = await fetchWithTimeout(event.request, NET_TIMEOUT_MS);
                 // IMPORTANT: Tell the service worker what not to cache
-                if (!['image', 'video', 'audio'].includes(event.request.destination)) {
-                    cache.put(strippedUrl, fetchedResponse.clone());
+                if (!['image', 'video', 'audio'].includes(event.request.destination) &&
+                    shouldCache(event.request, fetchedResponse)) {
+                    cache.put(strippedUrl, fetchedResponse.clone()).catch(() => {});
                 }
                 return fetchedResponse;
             } catch (e) {

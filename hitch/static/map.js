@@ -1,6 +1,16 @@
 // Register ServiceWorker
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("/sw.js").catch((e) => console.error(e));
+  // #1684: count devices whose worker actually activates (it never did before the TWM fix).
+  // Once per device; the flag is only set after the event was handed to the tracker.
+  navigator.serviceWorker.ready.then(function () {
+    try {
+      if (localStorage.getItem("hmSwReadyTracked")) return;
+      if (typeof window.hmTrack !== "function") return;
+      window.hmTrack("sw_ready", {});
+      localStorage.setItem("hmSwReadyTracked", "1");
+    } catch (e) {}
+  });
 }
 
 // Helpers and variables
