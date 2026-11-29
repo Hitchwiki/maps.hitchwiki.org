@@ -1,4 +1,4 @@
-// #821: lapsed members (last ride 180+ d ago) get one driver-pledge ask per 30 d.
+// #821: lapsed members (last ride 90+ d ago since #1755, was 180) get one driver-pledge ask per 30 d.
 const fs = require("fs"), vm = require("vm"), assert = require("assert");
 const inr = fs.readFileSync(__dirname + "/../hitch/static/inride.js", "utf8");
 const start = inr.indexOf("const lapsedPledge = {");
@@ -22,6 +22,8 @@ function run(last, store, loc, extra) {
 const ago = d => new Date(Date.now() - d * DAY).toISOString();
 assert.strictEqual(run("", {}).dialogs.length, 0, "no rides");
 assert.strictEqual(run(ago(30), {}).dialogs.length, 0, "recent rider");
+assert.strictEqual(run(ago(60), {}).dialogs.length, 0, "60 d: not lapsed yet");
+assert.strictEqual(run(ago(100), {}).dialogs.length, 1, "100 d: lapsed (#1755, 90 d threshold)");
 const r = run(ago(200), {});
 assert.strictEqual(r.dialogs.length, 1);
 assert.deepStrictEqual(r.events, [["driver_pledge_shown", "lapsed_member"]]);

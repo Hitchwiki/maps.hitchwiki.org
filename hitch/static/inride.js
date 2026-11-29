@@ -3964,11 +3964,11 @@
     },
   };
 
-  // #821: a member who logged rides but has been quiet 180+ days gets one pledge ask
+  // #821: a member who logged rides but has been quiet 90+ days (was 180, #1755) gets one pledge ask
   // (driver side: they may be driving now). At most once per 30 days per device, never during
   // a journey, over another dialog, or on a shared route link. Skips existing pledgers.
   const lapsedPledge = {
-    LAPSED_MS: 180 * 86400000,
+    LAPSED_MS: 90 * 86400000,
     WAIT_MS: 30 * 86400000,
 
     check() {
