@@ -808,6 +808,25 @@ def _year_recap(username, year):
     }
 
 
+def _lapse_bucket(last_ride_at, now=None):
+    """Coarse "days since the newest logged ride" bucket for analytics (IDEAS #1759).
+
+    Lets the recap-email read compare recently active vs lapsed members in aggregate
+    without joining page paths to users. `last_ride_at` is a submission time.
+    """
+    if last_ride_at is None:
+        return "none"
+    if last_ride_at.tzinfo is not None:
+        last_ride_at = last_ride_at.astimezone(timezone.utc).replace(tzinfo=None)
+    now = now or datetime.now(timezone.utc).replace(tzinfo=None)
+    days = (now - last_ride_at).days
+    if days < 30:
+        return "lt30"
+    if days < 90:
+        return "30_90"
+    return "90plus"
+
+
 @user_bp.route("/insights/<username>/<int:year>", methods=["GET"])
 def show_year_recap(username, year):
     """A user's year on the road, built only from their own logged rides.
@@ -826,6 +845,7 @@ def show_year_recap(username, year):
         year=year,
         is_me=not current_user.is_anonymous and current_user.id == user.id,
         recap=_year_recap(user.username, year),
+        lapse=_lapse_bucket(user.last_ride_at),
     )
 
 

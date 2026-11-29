@@ -200,3 +200,30 @@ def test_recap_says_area_for_a_single_area(app, client, monkeypatch):
     assert "· 1 area\"" in html
     assert '<span class="recap-label">area</span>' in html
     assert "1 areas" not in html
+
+
+def test_lapse_bucket_edges():
+    from datetime import datetime, timedelta, timezone
+
+    from hitch.blueprints.user import _lapse_bucket
+
+    now = datetime(2026, 12, 1)
+    assert _lapse_bucket(None, now) == "none"
+    assert _lapse_bucket(now - timedelta(days=29), now) == "lt30"
+    assert _lapse_bucket(now - timedelta(days=30), now) == "30_90"
+    assert _lapse_bucket(now - timedelta(days=89), now) == "30_90"
+    assert _lapse_bucket(now - timedelta(days=90), now) == "90plus"
+    assert _lapse_bucket((now - timedelta(days=200)).replace(tzinfo=timezone.utc), now) == "90plus"
+
+
+def test_recap_page_tracks_lapse_bucket(app, client):
+    uid = _user(app, "yrlapse")
+    try:
+        resp = client.get("/insights/yrlapse/2026")
+        assert resp.status_code == 200
+        assert b'lapse: "none"' in resp.data
+    finally:
+        with app.app_context():
+            _db.session.delete(_db.session.get(User, uid))
+            _db.session.commit()
+
