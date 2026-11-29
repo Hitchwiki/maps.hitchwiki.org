@@ -3828,16 +3828,10 @@
             } catch (e) {}
             // The tap used to end in silence. Give it the same thank-you + bench link as the
             // other pledge surfaces (IDEAS #1183); deferred so the closing dialog cannot eat it.
-            // IDEAS #1257: 50/50 on the second slot. "try" sends a warm sympathiser to the map
-            // (spots near them); "ctrl" keeps the stats link (1/95 vs 9/95 clicks before).
-            var tryArm = "ctrl";
-            try {
-              tryArm = localStorage.getItem("hmPledgeTryArm");
-              if (tryArm !== "try" && tryArm !== "ctrl") {
-                tryArm = Math.random() < 0.5 ? "try" : "ctrl";
-                localStorage.setItem("hmPledgeTryArm", tryArm);
-              }
-            } catch (e) {}
+            // IDEAS #1257: the 50/50 "Spots near you" vs "Why drivers stopped" test ended; EXP-1185's
+            // kill fired (2 stats-link clicks in 28 d), so every thank-you gets "Spots near you".
+            // arm stays on the event so the 28 d collector rows keep one series.
+            var tryArm = "try";
             hmTrack("driver_pledge_thanks_shown", { arm: tryArm });
             setTimeout(function () {
               journeyUI.dialog({
@@ -3855,21 +3849,12 @@
                       window.location.href = destArm === "map" ? "/?mapmode=hitchhikers&ref=pledge_race_banner" : "/mitfahrbank?ref=pledge_race_banner";
                     },
                   },
-                  tryArm === "try"
-                    ? {
-                        label: T("Spots near you"),
-                        cls: "inr-grey",
-                        onClick: function () {
-                          hmTrack("driver_pledge_try_link_clicked", { surface: "race_banner" });
-                          window.location.href = "/?ref=pledge_try";
-                        },
-                      }
-                    : {
-                    label: T("Why drivers stopped"),
+                  {
+                    label: T("Spots near you"),
                     cls: "inr-grey",
                     onClick: function () {
-                      hmTrack("driver_pledge_reasons_link_clicked", { surface: "race_banner" });
-                      window.location.href = "/statistics/driver-reasons?ref=pledge_thanks";
+                      hmTrack("driver_pledge_try_link_clicked", { surface: "race_banner" });
+                      window.location.href = "/?ref=pledge_try";
                     },
                   },
                   typeof window.savePledgeReminder === "function"
