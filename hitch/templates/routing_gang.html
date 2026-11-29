@@ -109,7 +109,7 @@
   map.on("baselayerchange", (e) => track("routing_gang_baselayer", { layer: e.layer === baseOsm ? "osm" : "latin" }));
   // Place names in the reader's language where the geocoder has one (Photon knows en/de/fr/it only).
   const ulang = (navigator.language || "en").slice(0, 2).toLowerCase();
-  const plang = ["de", "fr", "it"].includes(ulang) ? ulang : "en";
+  const plang = ["de", "fr"].includes(ulang) ? ulang : "en";
   const nlang = encodeURIComponent(`${ulang},en`);
   // base.html strips ?ref= from the address bar before this runs; the value survives in window.hmLandingRef.
   const lr = window.hmLandingRef || (new URLSearchParams(location.search)).get("ref") || "";
