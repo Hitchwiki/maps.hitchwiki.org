@@ -1976,7 +1976,7 @@
         let topSuggestion = null;
         // #1708: Photon's default language sent "Rome"/"Zurich" to US places, and an exact-name
         // Enter stores the top hit, so a ride could land in Georgia (USA). de/fr/it localise; else en.
-        const photonLang = ['de', 'fr', 'it'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en';
+        const photonLang = ['de', 'fr'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en';
 
         // Issue #351: a typed place name can be resolved to a real location. Picking a
         // suggestion stores the stop as "lat, lon name" -- the same form a pasted pin takes,

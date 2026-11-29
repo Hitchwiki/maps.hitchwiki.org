@@ -865,7 +865,7 @@ function setupGeocoder() {
     geocoder: L.Control.Geocoder.photon(
       // Without a lang Photon's "default" sends English exonyms (Rome, Zurich,
       // Brussels, Seville) to US villages; "en" resolves them (IDEAS #1708).
-      { geocodingQueryParams: { lang: ["de", "fr", "it"].includes(window.__LANG__) ? window.__LANG__ : "en" } },
+      { geocodingQueryParams: { lang: ["de", "fr"].includes(window.__LANG__) ? window.__LANG__ : "en" } },
     ),
   };
 
@@ -2867,7 +2867,7 @@ function setupEventListeners() {
     L.Control.Geocoder.photon(
       // Without a lang Photon's "default" sends English exonyms (Rome, Zurich,
       // Brussels, Seville) to US villages; "en" resolves them (IDEAS #1708).
-      { geocodingQueryParams: { lang: ["de", "fr", "it"].includes(window.__LANG__) ? window.__LANG__ : "en" } },
+      { geocodingQueryParams: { lang: ["de", "fr"].includes(window.__LANG__) ? window.__LANG__ : "en" } },
     ).geocode(q, (results) => {
       const hit = results && results[0];
       hmTrack("filters_zero_match_place", { found: !!hit });
