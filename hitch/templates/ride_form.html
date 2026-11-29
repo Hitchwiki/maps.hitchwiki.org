@@ -1974,6 +1974,9 @@
             input.value = '';
         }
         let topSuggestion = null;
+        // #1708: Photon's default language sent "Rome"/"Zurich" to US places, and an exact-name
+        // Enter stores the top hit, so a ride could land in Georgia (USA). de/fr/it localise; else en.
+        const photonLang = ['de', 'fr', 'it'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en';
 
         // Issue #351: a typed place name can be resolved to a real location. Picking a
         // suggestion stores the stop as "lat, lon name" -- the same form a pasted pin takes,
@@ -1995,7 +1998,7 @@
                 if (q.length < 3 || /^-?\d+([.,]\d+)?\s*[,; ]\s*-?\d/.test(q)) { hide(); return; }
                 timer = setTimeout(() => {
                     const mine = ++seq;
-                    fetch('https://photon.komoot.io/api/?limit=5&q=' + encodeURIComponent(q))
+                    fetch('https://photon.komoot.io/api/?limit=5&lang=' + photonLang + '&q=' + encodeURIComponent(q))
                         .then((r) => r.json())
                         .then((data) => {
                             if (mine !== seq || input.value.trim() !== q) return;
