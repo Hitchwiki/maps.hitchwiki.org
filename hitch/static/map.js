@@ -4109,6 +4109,10 @@ function markerClick(marker) {
         rate: rate,
       };
       sessionStorage.setItem("rideFormData", JSON.stringify(formData));
+      // #1813: this entry was untracked, so anonymous form sessions that arrive with
+      // only a pickup prefilled could not be told apart from direct /ride visits.
+      // Own event name, not add_ride_clicked, so /spot CTA counts (EXP-1828) stay comparable.
+      hmTrack("spot_star_clicked", { rate: rate });
       window.location.href = "/ride";
     };
   });
