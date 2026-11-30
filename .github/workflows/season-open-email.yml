@@ -1,0 +1,33 @@
+name: season-open-email
+
+# One-shot "Hitchhiking season <year> is starting" email (hitch/scripts/send_season_open_email.py).
+# Default = DRY RUN: logs only the aggregate eligible-account count, sends nothing.
+# Sending needs the input send=SEND and a date on/after 2027-03-10; anything else falls back
+# to a dry run. Already-sent accounts are skipped by the script (user.season_open_sent_year).
+on:
+  workflow_dispatch:
+    inputs:
+      send:
+        description: 'Type SEND to really send (only from 2027-03-10). Anything else = dry run.'
+        required: false
+        default: 'no'
+
+jobs:
+  season-open:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run season-open script on the server
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          SEND_INPUT: ${{ github.event.inputs.send }}
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          envs: SEND_INPUT
+          script: |
+            SEND=0
+            if [ "$SEND_INPUT" = "SEND" ] && [ "$(date -u +%Y-%m-%d)" \> "2027-03-09" ]; then SEND=1; fi
+            echo "==> send=$SEND (input='$SEND_INPUT', date=$(date -u +%F))"
+            docker exec -e SEASON_EMAIL_YEAR=2027 -e SEASON_EMAIL_SEND=$SEND hitchhiking-map \
+              flask --app hitch generate send_season_open_email 2>&1 | grep -v -i "email\b.*@" | tail -20
