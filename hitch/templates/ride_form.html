@@ -605,6 +605,7 @@
 {% block scripts %}
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="{{ asset_url('/static/signal_country.js') }}"></script>
+<script src="{{ asset_url('/static/plan_tag.js') }}"></script>
 <script>
     // maps#732: in Kazakhstan and Kyrgyzstan drivers are stopped with a downward hand wave, not a thumb.
     // When the pickup lies there the "thumb" chip becomes a hand-wave chip and stores the data
@@ -1281,7 +1282,9 @@
         // rather than on the success page because the post redirects to
         // /?ride=<d_tag>#success on the map, where a pageview alone can't be told
         // apart from a normal visit.
-        hmTrack('ride_form_submitted', { destination: coords.destination ? 'yes' : 'no', mode: HM_FORM_MODE, auth: '{{ "anon" if current_user.is_anonymous else "user" }}' });
+        // #1820: plan / pd / dd buckets (was a route planned on this device before this ride?).
+        const hmPt = window.hmPlanTag ? window.hmPlanTag(coords.pickup, coords.destination) : { plan: 'none', pd: 'na', dd: 'na' };
+        hmTrack('ride_form_submitted', { destination: coords.destination ? 'yes' : 'no', mode: HM_FORM_MODE, auth: '{{ "anon" if current_user.is_anonymous else "user" }}', plan: hmPt.plan, pd: hmPt.pd, dd: hmPt.dd });
         hmTrack('ride_form_session_submitted', { destination: coords.destination ? 'yes' : 'no', mode: HM_FORM_MODE });
 
         // #1177: the tap on "first ride ever?" is not the ride. Count the answer only when the
