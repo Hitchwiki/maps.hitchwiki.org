@@ -124,6 +124,17 @@ def client_translations():
     return _load(lang) if lang != "en" else {}
 
 
+def t_in(lang, text):
+    """Translate `text` into an explicit `lang` rather than the request's.
+
+    For pages whose content language is fixed by the page itself (`page_lang`,
+    e.g. the German Mitfahrbank town pages served on unprefixed URLs), where the
+    request language is still "en"."""
+    if lang and lang != "en":
+        return _load(lang).get(text, text)
+    return text
+
+
 def t(text, **kwargs):
     """Translate `text` (the English source string, used as the lookup key)
     into the current request's language, then apply any {placeholder} values.

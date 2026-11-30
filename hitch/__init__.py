@@ -28,7 +28,7 @@ from hitch.extensions import db, mail, security
 from hitch.helpers import convert_km, current_distance_unit, distance_unit_label, format_distance
 from hitch.models import Role, User
 from hitch.settings import INSECURE_DEFAULT_PASSWORD_SALT, INSECURE_DEFAULT_SECRET_KEY, config
-from hitch.translations import LANGUAGE_ENDONYMS, LANGUAGE_FLAGS, SUPPORTED_LANGUAGES, client_translations, t
+from hitch.translations import LANGUAGE_ENDONYMS, LANGUAGE_FLAGS, SUPPORTED_LANGUAGES, client_translations, t, t_in
 from hitch.translations.weekdays import weekday_abbrs, weekday_index, weekday_names, with_weekday
 
 baseDir = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
@@ -175,6 +175,7 @@ def create_app(config_name=None):
 
 def register_i18n(app):
     app.jinja_env.globals["t"] = t
+    app.jinja_env.globals["t_in"] = t_in
     app.jinja_env.globals["SUPPORTED_LANGUAGES"] = SUPPORTED_LANGUAGES
     app.jinja_env.globals["LANGUAGE_ENDONYMS"] = LANGUAGE_ENDONYMS
     app.jinja_env.globals["LANGUAGE_FLAGS"] = LANGUAGE_FLAGS
