@@ -2401,10 +2401,27 @@
       });
     }
   }
+  // #1407: with several rides, a driver at the roadside is not going to the final
+  // destination, only to the first drop-off town: show that, final destination small beneath.
+  // #1806: shared by the route list and the in-ride waiting pill (same planned route).
+  function openNearSign(source, i) {
+    const rt = RJ.routes && RJ.routes[i];
+    const carLegs = ((rt && rt.legs) || []).filter((l) => l.mode === "car");
+    const fin = signName();
+    if (carLegs.length < 2 || !carLegs[0].to || !photon || !photon.reverse) { openSign(source, i); return; }
+    const c = carLegs[0].to;
+    photon.reverse(L.latLng(c[0], c[1]), 4096, (results) => {
+      const r = results && results[0], p = (r && r.properties) || {};
+      const town = p.city || p.name || "";
+      if (town && town !== fin) openSign(source, i, town, { final: fin, ll: c });
+      else openSign(source, i);
+    });
+  }
   // Used by the in-ride waiting chip (inride.js, route/waiting-sign-v1): the destination from the last planned route, else asked for.
   if (typeof window !== "undefined") {
     window.hmOpenSign = function (source) {
       let name = signName();
+      if (name && RJ.routes && RJ.routes.length) { openNearSign(source, RJ.highlight || 0); return; }
       if (!name) name = (window.prompt(T("Choose destination, or click on the map")) || "").trim();
       if (name) openSign(source, 0, name);
     };
@@ -2737,18 +2754,7 @@
       });
       row.querySelector(".rp-sign-btn").addEventListener("click", () => {
         trackCommit("sign", i);
-        // #1407: with several rides, a driver at the roadside is not going to the final
-        // destination, only to the first drop-off town: show that, final destination small beneath.
-        const carLegs = rt.legs.filter((l) => l.mode === "car");
-        const fin = signName();
-        if (carLegs.length < 2 || !carLegs[0].to || !photon || !photon.reverse) { openSign("route", i); return; }
-        const c = carLegs[0].to;
-        photon.reverse(L.latLng(c[0], c[1]), 4096, (results) => {
-          const r = results && results[0], p = (r && r.properties) || {};
-          const town = p.city || p.name || "";
-          if (town && town !== fin) openSign("route", i, town, { final: fin, ll: c });
-          else openSign("route", i);
-        });
+        openNearSign("route", i);
       });
       box.appendChild(row);
     });
