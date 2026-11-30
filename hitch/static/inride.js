@@ -646,6 +646,23 @@
   // startDistBucket can answer for visitors who never tapped the locate button (87% of
   // spot-sheet starts read "unknown", research/journey-start-distance-2026-10-29.md).
   // Never prompts: without a granted permission (or the Permissions API) it does nothing.
+  const rehydrateGeo = {
+    _sent: false,
+    watch: function (j, ageMs, tries) {
+      if (this._sent) return;
+      tries = tries || 0;
+      if (!window.hmDeviceLatLng) {
+        if (tries < 10) setTimeout(function () { rehydrateGeo.watch(j, ageMs, tries + 1); }, 1500);
+        return;
+      }
+      this._sent = true;
+      hmTrack("journey_rehydrated_geo", {
+        km: startDistBucket(j.pickup),
+        first: j.firstJourney ? "yes" : "no",
+        age: ageMs < 3600000 ? "lt1h" : ageMs < 6 * 3600000 ? "1to6h" : "6to24h",
+      });
+    },
+  };
   function seedDeviceLocation() {
     if (window.hmDeviceLatLng || !navigator.geolocation) return;
     if (!navigator.permissions || !navigator.permissions.query) return;
@@ -681,9 +698,23 @@
       body: T("Log in to keep your ride history, or just continue anonymously."),
       centered: true,
       actions: [
+        // Anonymous is the primary (first, green) choice, login the secondary one (#1817).
+        // Fleet-free 28 d to 2026-11-30: 283 prompt outcomes, 27 chose "Log in", and
+        // journey_login_resume (a logged-in return that actually resumes the journey)
+        // fired 0 times out of 294 prompt shows -- so the green "Log in" led nobody back
+        // into a tracked journey. Handlers and analytics events are unchanged; only
+        // order and emphasis move, so the outcome split stays comparable.
+        {
+          label: T("Continue anonymously"),
+          cls: "inr-go",
+          onClick: () => {
+            hmTrack("journey_track_prompt_outcome", { outcome: "anonymous" });
+            journeyFlow.beginWithCoHitchers(p, source);
+          },
+        },
         {
           label: T("Log in"),
-          cls: "inr-go",
+          cls: "inr-grey",
           onClick: () => {
             hmTrack("journey_track_prompt_outcome", { outcome: "login" });
             // Stash the chosen pickup so we can resume after the redirect back.
@@ -692,14 +723,6 @@
               JSON.stringify({ lat: p.lat, lon: p.lon, source: source, at: Date.now() }),
             );
             window.location.href = "/login?next=/";
-          },
-        },
-        {
-          label: T("Continue anonymously"),
-          cls: "inr-grey",
-          onClick: () => {
-            hmTrack("journey_track_prompt_outcome", { outcome: "anonymous" });
-            journeyFlow.beginWithCoHitchers(p, source);
           },
         },
       ],
@@ -4281,6 +4304,15 @@
         age: ageMs < 3600000 ? "lt1h" : ageMs < 6 * 3600000 ? "1to6h" : "6to24h",
         first: j.firstJourney ? "yes" : "no",
       });
+    }
+
+    // #1818: does a restored *waiting* journey sit where it started? A phone that has
+    // moved >5 km from the waiting pin most likely got a ride nobody logged; that splits
+    // the low first-ride rate into "silence" vs "no ride". Uses only a fix the page
+    // already has without prompting (seedDeviceLocation above is granted-only, map.js
+    // locationfound likewise); sends a distance bucket, never coordinates. Once per load.
+    if (ageMs <= STALE_MS && j.state === "waiting" && j.pickup) {
+      rehydrateGeo.watch(j, ageMs);
     }
 
     // Old-journey affordance: if the current segment's anchor is > 24 h old, offer

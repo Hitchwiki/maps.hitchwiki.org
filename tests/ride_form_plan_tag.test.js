@@ -1,0 +1,21 @@
+// #1820: past-ride submits carry plan/pd/dd buckets from the last planned route.
+const fs = require("fs"), assert = require("assert");
+const f = require("../hitch/static/plan_tag.js");
+const html = fs.readFileSync(__dirname + "/../hitch/templates/ride_form.html", "utf8");
+assert(/static\/plan_tag\.js/.test(html));
+assert(/'ride_form_submitted', \{[^\n]*plan: hmPt\.plan, pd: hmPt\.pd, dd: hmPt\.dd/.test(html));
+let store = {};
+const S = { getItem: (k) => (k in store ? store[k] : null) };
+const now = Date.now();
+const P = [50, 8], D = [52.52, 13.4];
+assert.deepStrictEqual(f(P, D, S, now), { plan: "none", pd: "na", dd: "na" });
+store.hmLastRoute = JSON.stringify({ ts: now - 2 * 3600e3, from: [50, 8], to: [52.52, 13.41], spots: [[50.0005, 8.0005]] });
+assert.deepStrictEqual(f(P, D, S, now), { plan: "s", pd: "lt03", dd: "lt2" });
+store.hmLastRoute = JSON.stringify({ ts: now - 86400e3, from: [50, 8], to: [48.1, 11.6], spots: [[50.05, 8]] });
+assert.deepStrictEqual(f(P, null, S, now), { plan: "d", pd: "lt20", dd: "na" });
+assert.deepStrictEqual(f(P, D, S, now).dd, "far");
+store.hmLastRoute = JSON.stringify({ ts: now - 20 * 86400e3, spots: [[50, 8]] });
+assert.deepStrictEqual(f(P, D, S, now), { plan: "none", pd: "na", dd: "na" });
+store.hmLastRoute = "{bad";
+assert.deepStrictEqual(f(P, D, S, now), { plan: "none", pd: "na", dd: "na" });
+console.log("ride_form_plan_tag ok");

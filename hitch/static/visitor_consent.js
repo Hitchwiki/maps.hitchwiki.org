@@ -287,9 +287,23 @@
     } catch (e) { return false; }
   }
 
+  // A returning planner on / gets "Continue your last route" plus the one-tap
+  // "I went / Not yet" question (#1332) at the bottom of the screen; on a phone
+  // the dialog covered all three (checked live on a Pixel 7, #1819). Both stay
+  // until tapped, so wait for them only up to RESUME_HOLD_MS and then ask anyway:
+  // an unbounded wait would never ask these visitors at all.
+  var RESUME_HOLD_MS = 45000;
+  var resumeHoldUntil = 0;
+  function resumeAskOpen() {
+    if (!document.querySelector(".rp-resume-chip, .rp-went-row")) return false;
+    var now = Date.now();
+    if (!resumeHoldUntil) resumeHoldUntil = now + RESUME_HOLD_MS;
+    return now < resumeHoldUntil;
+  }
+
   function showWhenIdle() {
     if (inMapPick()) return;
-    if (overlayOpen() || spotPaneOpen() || routeResultsOpen() || journeyActive()) { setTimeout(showWhenIdle, 2000); return; }
+    if (overlayOpen() || spotPaneOpen() || routeResultsOpen() || resumeAskOpen() || journeyActive()) { setTimeout(showWhenIdle, 2000); return; }
     show();
   }
 
