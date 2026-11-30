@@ -244,7 +244,25 @@
     // The ride form's map pick lives on "/#select-pickup|dropoff/...": the same
     // task, so the same rule. Re-checked at show time in case the hash changed.
     if (inMapPick()) return;
-    setTimeout(function () { if (!inMapPick()) show(); }, PROMPT_DELAY_MS);
+    setTimeout(showWhenIdle, PROMPT_DELAY_MS);
+  }
+
+  // The "Ride saved!" sheets (.success-overlay: plain success, the anonymous
+  // sign-up nudge, the co-hitchhiker invite) carry the one ask that turns a
+  // first-time reporter into a returning one. Opening the consent dialog over
+  // them hid that ask; wait until the sheet is closed instead.
+  function overlayOpen() {
+    var els = document.querySelectorAll(".success-overlay");
+    for (var i = 0; i < els.length; i++) {
+      if (els[i].offsetParent !== null || getComputedStyle(els[i]).display !== "none") return true;
+    }
+    return false;
+  }
+
+  function showWhenIdle() {
+    if (inMapPick()) return;
+    if (overlayOpen()) { setTimeout(showWhenIdle, 2000); return; }
+    show();
   }
 
   if (document.readyState === "loading") {
