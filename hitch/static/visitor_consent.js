@@ -275,6 +275,18 @@
     return !!document.querySelector(".sidebar.routing.visible .rp-options");
   }
 
+  // #1814: with a live journey the dock's "Got a Ride!"/finish buttons sit under the
+  // dialog on phones, so the one tap that logs a ride lands on the consent box.
+  // Wait until the journey ends (stale >24 h journeys don't hold it back).
+  function journeyActive() {
+    try {
+      var j = JSON.parse(localStorage.getItem("inride.journey") || "null");
+      if (!j || (j.state !== "waiting" && j.state !== "in-ride")) return false;
+      var t = j.state === "waiting" ? j.waitSegmentStartMs : j.gotRideMs;
+      return !t || Date.now() - t < 24 * 60 * 60 * 1000;
+    } catch (e) { return false; }
+  }
+
   // A returning planner on / gets "Continue your last route" plus the one-tap
   // "I went / Not yet" question (#1332) at the bottom of the screen; on a phone
   // the dialog covered all three (checked live on a Pixel 7, #1819). Both stay
@@ -291,7 +303,7 @@
 
   function showWhenIdle() {
     if (inMapPick()) return;
-    if (overlayOpen() || spotPaneOpen() || routeResultsOpen() || resumeAskOpen()) { setTimeout(showWhenIdle, 2000); return; }
+    if (overlayOpen() || spotPaneOpen() || routeResultsOpen() || resumeAskOpen() || journeyActive()) { setTimeout(showWhenIdle, 2000); return; }
     show();
   }
 
