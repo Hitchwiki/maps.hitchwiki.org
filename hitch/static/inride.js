@@ -3768,7 +3768,9 @@
       const race = running.find(function (r) {
         if (seen[r.name]) return false;
         seen[r.name] = true;
-        return !localStorage.getItem(raceBanner._shownKey(r.title));
+        // Blocked storage (SecurityError): no banner, since neither the shown-flag nor the 14-day cap
+        // could be kept and it would reappear on every load. This threw unhandled before (#1800 read).
+        try { return !localStorage.getItem(raceBanner._shownKey(r.title)); } catch (e) { return false; }
       });
       if (!race) return;
       // Maps-group report 2026-10-17: with several races running at once (Hengelo → Bochum,
