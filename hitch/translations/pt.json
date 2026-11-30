@@ -1222,5 +1222,6 @@
   "From OpenStreetMap, not checked for hitchhiking.": "Do OpenStreetMap, sem verificação para boleias.",
   "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "km {km} nesta rota. Se o teu condutor sair antes da próxima paragem, pede para saíres aqui: quem é deixado em postos de combustível e áreas de descanso consegue a boleia seguinte cerca de 1,6x mais vezes.",
   "Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.": "Os anfitriões do Trustroots podem ver as suas boleias e convidá-lo se adicionar o seu nome do Hitchwiki Maps ({name}) ao seu perfil do Trustroots.",
-  "Add it on Trustroots": "Adicionar no Trustroots"
+  "Add it on Trustroots": "Adicionar no Trustroots",
+  "Hitchhiking law in {state}": "Lei sobre carona em {state}"
 }

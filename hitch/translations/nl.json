@@ -1222,5 +1222,6 @@
   "From OpenStreetMap, not checked for hitchhiking.": "Van OpenStreetMap, niet gecontroleerd op liftgeschiktheid.",
   "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "km {km} op deze route. Als je bestuurder eerder afslaat dan de volgende stop, vraag dan om hier uitgestapt te worden: reizigers die uitgestapt werden bij tankstations en rustplaatsen kregen ongeveer 1,6x zo vaak een volgende lift.",
   "Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.": "Gastheren op Trustroots kunnen je ritten zien en je uitnodigen als je je Hitchwiki Maps-naam ({name}) aan je Trustroots-profiel toevoegt.",
-  "Add it on Trustroots": "Voeg hem toe op Trustroots"
+  "Add it on Trustroots": "Voeg hem toe op Trustroots",
+  "Hitchhiking law in {state}": "Wetgeving over liften in {state}"
 }

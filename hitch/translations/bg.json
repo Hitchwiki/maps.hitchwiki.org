@@ -1222,5 +1222,6 @@
   "From OpenStreetMap, not checked for hitchhiking.": "От OpenStreetMap, без проверка за стопиране.",
   "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "км {km} по този маршрут. Ако шофьорът ви слиза преди следващата спирка, помолете да слезете тук: пътуващите, оставяни на бензиностанции и места за почивка, намират следващо пътуване около 1,6 пъти по-често.",
   "Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.": "Домакините в Trustroots могат да виждат пътуванията ви и да ви поканят, ако добавите името си в Hitchwiki Maps ({name}) към профила си в Trustroots.",
-  "Add it on Trustroots": "Добавете го в Trustroots"
+  "Add it on Trustroots": "Добавете го в Trustroots",
+  "Hitchhiking law in {state}": "Закон за автостопа в {state}"
 }

@@ -1126,6 +1126,9 @@ logger.info(f"Loaded {len(geocoded_names)} cached geocoded spot names")
 logger.info("Reverse-geocoding spot countries")
 _country_results = rg.search(list(zip(places["lat"].tolist(), places["lon"].tolist())))
 places["country"] = [r["cc"] for r in _country_results]
+# #1738: US spots also carry their state (geonames admin1, e.g. "Oregon"), so the
+# spot pane can quote that state's hitchhiking-law section from Hitchwiki.
+places["admin1"] = [r.get("admin1", "") if r["cc"] == "US" else "" for r in _country_results]
 
 logger.info("Generating JSON data files")
 
@@ -1195,6 +1198,8 @@ for _, place in places.iterrows():
     # needs it before a marker is clicked.
     if place["country"]:
         detail["country"] = place["country"]
+    if place["admin1"]:
+        detail["admin1"] = place["admin1"]
     # The popup only ever shows these as whole numbers (toFixed(0)), so store
     # them rounded to ints — smaller payload, no precision the UI would use.
     if pd.notna(place["wait"]):

@@ -1222,5 +1222,6 @@
   "From OpenStreetMap, not checked for hitchhiking.": "No OpenStreetMap, nav pārbaudīts attiecībā uz autostopu.",
   "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "{km}. km šajā maršrutā. Ja jūsu vadītājs izslēdzas pirms nākamās pieturas, palūdziet izlaist jūs šeit: cilvēki, kurus izlaida degvielas un atpūtas vietās, nākamo braucienu ieguva apmēram 1,6x biežāk.",
   "Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.": "Trustroots saimnieki redzēs jūsu braucienus un varēs jūs uzaicināt, ja savam Trustroots profilam pievienosiet savu Hitchwiki Maps vārdu ({name}).",
-  "Add it on Trustroots": "Pievienot Trustroots"
+  "Add it on Trustroots": "Pievienot Trustroots",
+  "Hitchhiking law in {state}": "Autostopa likumi: {state}"
 }

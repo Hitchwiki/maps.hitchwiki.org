@@ -1222,5 +1222,6 @@
   "From OpenStreetMap, not checked for hitchhiking.": "来自 OpenStreetMap，未验证是否适合搭车。",
   "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "此路线的 {km} 公里处。如果司机在下一站之前下高速，请在这里下车：在加油站或休息区下车的乘客再次搭到车的概率约高出 1.6 倍。",
   "Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.": "在 Trustroots 个人资料中添加你的 Hitchwiki Maps 用户名（{name}），Trustroots 上的房东就能看到你的搭车记录并邀请你。",
-  "Add it on Trustroots": "在 Trustroots 上添加"
+  "Add it on Trustroots": "在 Trustroots 上添加",
+  "Hitchhiking law in {state}": "{state}的搭车法规"
 }
