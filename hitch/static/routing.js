@@ -1327,7 +1327,7 @@
         <button type="button" data-v="down">${T("Didn't work")}</button>
       </div>`;
     document.body.appendChild(card);
-    hmTrack("route_trip_ask_shown", { legs: rec.legs || 0 });
+    hmTrack("route_trip_ask_shown", { legs: rec.legs || 0, src: rec.src === "form" ? "form" : "journey" });
     card.querySelector(".rp-trip-close").onclick = () => {
       done(); card.remove();
       hmTrack("route_trip_ask_dismissed", {});
