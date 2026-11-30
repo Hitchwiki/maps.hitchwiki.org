@@ -1285,6 +1285,17 @@
         // #1820: plan / pd / dd buckets (was a route planned on this device before this ride?).
         const hmPt = window.hmPlanTag ? window.hmPlanTag(coords.pickup, coords.destination) : { plan: 'none', pd: 'na', dd: 'na' };
         hmTrack('ride_form_submitted', { destination: coords.destination ? 'yes' : 'no', mode: HM_FORM_MODE, auth: '{{ "anon" if current_user.is_anonymous else "user" }}', plan: hmPt.plan, pd: hmPt.pd, dd: hmPt.dd });
+        // #1822: a logged ride picked up near a stop of a route planned on this device gets the same one-time
+        // "How did the route work?" ask as a planned journey (routing.js shows it after the success sheet).
+        if (hmPt.plan !== 'none' && /^lt/.test(hmPt.pd)) {
+            try {
+                const hmR = JSON.parse(localStorage.getItem('hmLastRoute') || 'null');
+                if (hmR && Array.isArray(hmR.from) && Array.isArray(hmR.to) && localStorage.getItem('hmTripAsked') !== String(hmR.ts)) {
+                    localStorage.setItem('hmTripAsk', JSON.stringify({ from: hmR.from, to: hmR.to, ts: Date.now(), legs: 1, src: 'form' }));
+                    localStorage.setItem('hmTripAsked', String(hmR.ts));
+                }
+            } catch (e) { /* the ask is optional */ }
+        }
         hmTrack('ride_form_session_submitted', { destination: coords.destination ? 'yes' : 'no', mode: HM_FORM_MODE });
 
         // #1177: the tap on "first ride ever?" is not the ride. Count the answer only when the
