@@ -32,6 +32,13 @@
 .map-thumbnail:hover .map-thumbnail-overlay {
     opacity: 1;
 }
+/* Touch screens have no hover, so on a phone an empty box showed no hint at all: two
+   blank grey rectangles, nothing saying "tap here". Keep the hint visible until a
+   location is picked on the ride form (Leaflet adds .leaflet-container once the box holds a map). */
+#pickup-map-thumbnail:not(.leaflet-container) .map-thumbnail-overlay,
+#destination-map-thumbnail:not(.leaflet-container) .map-thumbnail-overlay {
+    opacity: 1;
+}
 .location-section {
     margin-bottom: 2rem;
 }
