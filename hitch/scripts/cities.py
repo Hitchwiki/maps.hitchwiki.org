@@ -28,7 +28,7 @@ from hitch.place_activity import (
 from hitch.profile_summary import conversation_stats, write_profile_summary
 from hitch.profile_summary import summarize as summarize_profiles
 from hitch.safety_by_country import load_counts as load_safety_counts
-from hitch.translations import SUPPORTED_LANGUAGES, t
+from hitch.translations import SUPPORTED_LANGUAGES, t, t_in
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -132,6 +132,7 @@ def _city_jsonld(city, place_label, canonical_url, city_rides):
 # language makes every t() in the templates resolve to that language.
 env = Environment(loader=FileSystemLoader("hitch/templates"))
 env.globals["t"] = t
+env.globals["t_in"] = t_in
 env.globals["g"] = g
 env.globals["SUPPORTED_LANGUAGES"] = SUPPORTED_LANGUAGES
 city_template = env.get_template("city_template.html")

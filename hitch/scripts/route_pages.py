@@ -51,7 +51,7 @@ from jinja2 import Environment, FileSystemLoader
 
 from hitch.helpers import get_dirs
 from hitch.scripts.repeatable_router import load_router
-from hitch.translations import SUPPORTED_LANGUAGES, t
+from hitch.translations import SUPPORTED_LANGUAGES, t, t_in
 from hitch.translations.weekdays import with_weekday
 
 logging.basicConfig(level=logging.INFO)
@@ -308,6 +308,7 @@ def main():
 
     env = Environment(loader=FileSystemLoader("hitch/templates"))
     env.globals["t"] = t
+    env.globals["t_in"] = t_in
     env.globals["g"] = g
     env.globals["SUPPORTED_LANGUAGES"] = SUPPORTED_LANGUAGES
     # Quote dates carry their weekday, like every other ride date the site shows.
