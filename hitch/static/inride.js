@@ -4204,7 +4204,10 @@
 
     // Complete the login round-trip: the "Log in" button stashed the chosen spot in
     // PENDING_KEY before redirecting; on return we pick it up and start the journey.
-    const pend = localStorage.getItem(PENDING_KEY);
+    // #1800 read: with storage blocked (Safari "block all cookies", Firefox cookies off) this read threw
+    // SecurityError and aborted the whole init (js_error inride l.4133/4138, 5 events / 4 sessions in 28 d).
+    let pend = null;
+    try { pend = localStorage.getItem(PENDING_KEY); } catch (e) {}
     if (pend && window.IS_LOGGED_IN) {
       localStorage.removeItem(PENDING_KEY);
       // return is INSIDE the try so a malformed PENDING_KEY that throws falls through
