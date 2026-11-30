@@ -688,6 +688,11 @@
     // Initialize thumbnail maps
     function initThumbnailMaps() {
         const coords = getCoordinates();
+        // Returning from a map pick schedules this twice (restoreFormData and
+        // DOMContentLoaded); a second L.map() on the same div throws "Map container is
+        // already initialized" into js_error. Rebuild instead of stacking.
+        if (pickupMap) { pickupMap.remove(); pickupMap = null; }
+        if (destinationMap) { destinationMap.remove(); destinationMap = null; }
         
         // Initialize pickup map thumbnail
         if (coords.pickup) {
