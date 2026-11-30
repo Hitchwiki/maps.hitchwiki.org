@@ -267,9 +267,17 @@
     return !!document.querySelector(".sidebar.show-spot.visible");
   }
 
+  // The route planner's results sheet holds the "Start hitchhiking at the first
+  // spot" button, the 👍/👎 box and Share; on a phone the dialog covered all of
+  // it, including on /dir/ links arriving from wiki trip boxes. Same rule as a
+  // spot pane: wait until the sheet is closed.
+  function routeResultsOpen() {
+    return !!document.querySelector(".sidebar.routing.visible .rp-options");
+  }
+
   function showWhenIdle() {
     if (inMapPick()) return;
-    if (overlayOpen() || spotPaneOpen()) { setTimeout(showWhenIdle, 2000); return; }
+    if (overlayOpen() || spotPaneOpen() || routeResultsOpen()) { setTimeout(showWhenIdle, 2000); return; }
     show();
   }
 
