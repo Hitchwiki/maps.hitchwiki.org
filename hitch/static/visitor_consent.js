@@ -259,9 +259,17 @@
     return false;
   }
 
+  // A visitor who landed on a spot page (mostly from search) came to read that
+  // spot. On a phone the dialog covered the pane's details and its "Hitch here" /
+  // "Log a past ride" buttons, and was answered 10 times in 379 showings over 14
+  // days (map: 219/1195). Wait until the pane is closed.
+  function spotPaneOpen() {
+    return !!document.querySelector(".sidebar.show-spot.visible");
+  }
+
   function showWhenIdle() {
     if (inMapPick()) return;
-    if (overlayOpen()) { setTimeout(showWhenIdle, 2000); return; }
+    if (overlayOpen() || spotPaneOpen()) { setTimeout(showWhenIdle, 2000); return; }
     show();
   }
 
