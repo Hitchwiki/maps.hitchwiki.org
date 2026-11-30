@@ -267,6 +267,14 @@
     return !!document.querySelector(".sidebar.show-spot.visible");
   }
 
+  // The route planner's results sheet holds the "Start hitchhiking at the first
+  // spot" button, the 👍/👎 box and Share; on a phone the dialog covered all of
+  // it, including on /dir/ links arriving from wiki trip boxes. Same rule as a
+  // spot pane: wait until the sheet is closed.
+  function routeResultsOpen() {
+    return !!document.querySelector(".sidebar.routing.visible .rp-options");
+  }
+
   // #1814: with a live journey the dock's "Got a Ride!"/finish buttons sit under the
   // dialog on phones, so the one tap that logs a ride lands on the consent box.
   // Wait until the journey ends (stale >24 h journeys don't hold it back).
@@ -281,7 +289,7 @@
 
   function showWhenIdle() {
     if (inMapPick()) return;
-    if (overlayOpen() || spotPaneOpen() || journeyActive()) { setTimeout(showWhenIdle, 2000); return; }
+    if (overlayOpen() || spotPaneOpen() || routeResultsOpen() || journeyActive()) { setTimeout(showWhenIdle, 2000); return; }
     show();
   }
 

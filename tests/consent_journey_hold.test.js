@@ -15,5 +15,5 @@ assert.strictEqual(run(JSON.stringify({ state: "waiting", waitSegmentStartMs: no
 assert.strictEqual(run(JSON.stringify({ state: "in-ride", gotRideMs: now - 600000 })), true, "in ride");
 assert.strictEqual(run(JSON.stringify({ state: "paused" })), false, "paused");
 assert.strictEqual(run(JSON.stringify({ state: "waiting", waitSegmentStartMs: now - 25 * 3600000 })), false, "stale");
-assert(/overlayOpen\(\) \|\| spotPaneOpen\(\) \|\| journeyActive\(\)/.test(src), "hold wired into showWhenIdle");
+assert(/\|\| journeyActive\(\)\) \{ setTimeout\(showWhenIdle/.test(src), "hold wired into showWhenIdle");
 console.log("consent_journey_hold ok");
