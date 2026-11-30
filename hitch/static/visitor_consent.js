@@ -230,6 +230,10 @@
     banner.querySelector(".hm-consent-no").focus();
   }
 
+  function inMapPick() {
+    return window.location.hash.indexOf("#select-") === 0;
+  }
+
   function maybePrompt() {
     if (window.hmVisitorConsent.state() !== "unset") return;
     // Don't ask someone who is in the middle of something (submitting a ride,
@@ -237,7 +241,10 @@
     // ask it is how banners get dismissed reflexively.
     var path = window.location.pathname;
     if (path.indexOf("/ride") === 0 || path.indexOf("/login") === 0 || path.indexOf("/report-ride") === 0) return;
-    setTimeout(show, PROMPT_DELAY_MS);
+    // The ride form's map pick lives on "/#select-pickup|dropoff/...": the same
+    // task, so the same rule. Re-checked at show time in case the hash changed.
+    if (inMapPick()) return;
+    setTimeout(function () { if (!inMapPick()) show(); }, PROMPT_DELAY_MS);
   }
 
   if (document.readyState === "loading") {
