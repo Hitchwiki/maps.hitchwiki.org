@@ -646,6 +646,23 @@
   // startDistBucket can answer for visitors who never tapped the locate button (87% of
   // spot-sheet starts read "unknown", research/journey-start-distance-2026-10-29.md).
   // Never prompts: without a granted permission (or the Permissions API) it does nothing.
+  const rehydrateGeo = {
+    _sent: false,
+    watch: function (j, ageMs, tries) {
+      if (this._sent) return;
+      tries = tries || 0;
+      if (!window.hmDeviceLatLng) {
+        if (tries < 10) setTimeout(function () { rehydrateGeo.watch(j, ageMs, tries + 1); }, 1500);
+        return;
+      }
+      this._sent = true;
+      hmTrack("journey_rehydrated_geo", {
+        km: startDistBucket(j.pickup),
+        first: j.firstJourney ? "yes" : "no",
+        age: ageMs < 3600000 ? "lt1h" : ageMs < 6 * 3600000 ? "1to6h" : "6to24h",
+      });
+    },
+  };
   function seedDeviceLocation() {
     if (window.hmDeviceLatLng || !navigator.geolocation) return;
     if (!navigator.permissions || !navigator.permissions.query) return;
@@ -4287,6 +4304,15 @@
         age: ageMs < 3600000 ? "lt1h" : ageMs < 6 * 3600000 ? "1to6h" : "6to24h",
         first: j.firstJourney ? "yes" : "no",
       });
+    }
+
+    // #1818: does a restored *waiting* journey sit where it started? A phone that has
+    // moved >5 km from the waiting pin most likely got a ride nobody logged; that splits
+    // the low first-ride rate into "silence" vs "no ride". Uses only a fix the page
+    // already has without prompting (seedDeviceLocation above is granted-only, map.js
+    // locationfound likewise); sends a distance bucket, never coordinates. Once per load.
+    if (ageMs <= STALE_MS && j.state === "waiting" && j.pickup) {
+      rehydrateGeo.watch(j, ageMs);
     }
 
     // Old-journey affordance: if the current segment's anchor is > 24 h old, offer
