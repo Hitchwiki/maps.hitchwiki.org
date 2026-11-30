@@ -681,9 +681,23 @@
       body: T("Log in to keep your ride history, or just continue anonymously."),
       centered: true,
       actions: [
+        // Anonymous is the primary (first, green) choice, login the secondary one (#1817).
+        // Fleet-free 28 d to 2026-11-30: 283 prompt outcomes, 27 chose "Log in", and
+        // journey_login_resume (a logged-in return that actually resumes the journey)
+        // fired 0 times out of 294 prompt shows -- so the green "Log in" led nobody back
+        // into a tracked journey. Handlers and analytics events are unchanged; only
+        // order and emphasis move, so the outcome split stays comparable.
+        {
+          label: T("Continue anonymously"),
+          cls: "inr-go",
+          onClick: () => {
+            hmTrack("journey_track_prompt_outcome", { outcome: "anonymous" });
+            journeyFlow.beginWithCoHitchers(p, source);
+          },
+        },
         {
           label: T("Log in"),
-          cls: "inr-go",
+          cls: "inr-grey",
           onClick: () => {
             hmTrack("journey_track_prompt_outcome", { outcome: "login" });
             // Stash the chosen pickup so we can resume after the redirect back.
@@ -692,14 +706,6 @@
               JSON.stringify({ lat: p.lat, lon: p.lon, source: source, at: Date.now() }),
             );
             window.location.href = "/login?next=/";
-          },
-        },
-        {
-          label: T("Continue anonymously"),
-          cls: "inr-grey",
-          onClick: () => {
-            hmTrack("journey_track_prompt_outcome", { outcome: "anonymous" });
-            journeyFlow.beginWithCoHitchers(p, source);
           },
         },
       ],
