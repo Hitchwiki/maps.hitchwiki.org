@@ -2489,7 +2489,10 @@ ul.no-style {
   position: fixed;
   left: 50%;
   transform: translateX(-50%);
-  bottom: 88px;
+  /* Above the "Start Hitchhiking / Log a past ride" bar (z 2002), not under it: at a
+     fixed 88px the bar covered the popup's bottom ~50px on every screen size, which is
+     where its only button sat. Same lift as the element at the bar's other edge. */
+  bottom: calc(var(--bottom-pane-h, env(safe-area-inset-bottom, 0px)) + 28px + var(--inr-start-bar-h, 52px) + 10px);
   z-index: 1200;
   max-width: 340px;
   width: calc(100% - 32px);
@@ -2508,6 +2511,33 @@ ul.no-style {
   line-height: 1;
   cursor: pointer;
   color: #666;
+}
+/* Enjoy prompt (Till, 2026-12-07): one-tap answer, then "what bothers you most?". */
+#ambient-feedback-wrap .enjoy-prompt .map-feedback-prompt {
+  margin: 0 22px 8px 0;
+  font-weight: 600;
+}
+.enjoy-choices,
+.enjoy-reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.enjoy-btn {
+  font: inherit;
+  padding: 7px 12px;
+  border: 1px solid #ccc;
+  border-radius: 18px;
+  background: #f6f6f6;
+  color: #222;
+  cursor: pointer;
+}
+.enjoy-choices .enjoy-btn {
+  flex: 1;
+}
+.enjoy-btn:hover,
+.enjoy-btn:focus-visible {
+  background: #e9e9e9;
 }
 
 /* The auto-grouped-trip line. Tinted rather than plain grey like .success-feedback:

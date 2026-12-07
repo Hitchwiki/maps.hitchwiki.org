@@ -1222,5 +1222,15 @@
   "From OpenStreetMap, not checked for hitchhiking.": "Issu d'OpenStreetMap, non vérifié pour le stop.",
   "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "km {km} sur cet itinéraire. Si votre conducteur sort avant le prochain arrêt, demandez à être déposé ici : les passagers déposés aux stations-service et aires de repos trouvent un prochain trajet environ 1,6 fois plus souvent.",
   "Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.": "Les hôtes de Trustroots peuvent voir vos trajets et vous inviter si vous ajoutez votre nom Hitchwiki Maps ({name}) à votre profil Trustroots.",
-  "Add it on Trustroots": "L’ajouter sur Trustroots"
+  "Add it on Trustroots": "L’ajouter sur Trustroots",
+  "Do you enjoy using Hitchwiki Maps?": "Tu aimes utiliser Hitchwiki Maps ?",
+  "Yeah!": "Oui !",
+  "Not really": "Pas vraiment",
+  "What bothers you most?": "Qu'est-ce qui te dérange le plus ?",
+  "I can't find good spots": "Je ne trouve pas de bons spots",
+  "Info is missing or outdated": "Infos manquantes ou obsolètes",
+  "It's slow or buggy": "C'est lent ou buggé",
+  "It's hard to use": "C'est difficile à utiliser",
+  "Glad to hear! What would make it even better?": "Ça fait plaisir ! Qu'est-ce qui le rendrait encore meilleur ?",
+  "Thanks! Can you tell us a bit more?": "Merci ! Tu peux nous en dire un peu plus ?"
 }

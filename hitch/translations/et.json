@@ -1222,5 +1222,15 @@
   "From OpenStreetMap, not checked for hitchhiking.": "Pärit OpenStreetMapist, hõikeamiseks kontrollimata.",
   "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "km {km} sel marsruudil. Kui juht pöörab enne järgmist peatust kõrvale, palu siin välja lasta: kütuse- ja puhkepausidel väljalastud hõikeajad said järgmise sõidu umbes 1,6 korda sagedamini.",
   "Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.": "Trustrootsi võõrustajad näevad sinu sõite ja saavad sind külla kutsuda, kui lisad oma Hitchwiki Mapsi nime ({name}) oma Trustrootsi profiili.",
-  "Add it on Trustroots": "Lisa see Trustrootsis"
+  "Add it on Trustroots": "Lisa see Trustrootsis",
+  "Do you enjoy using Hitchwiki Maps?": "Kas sulle meeldib Hitchwiki Mapsi kasutada?",
+  "Yeah!": "Jah!",
+  "Not really": "Mitte eriti",
+  "What bothers you most?": "Mis sind kõige rohkem häirib?",
+  "I can't find good spots": "Ma ei leia häid kohti",
+  "Info is missing or outdated": "Info puudub või on aegunud",
+  "It's slow or buggy": "See on aeglane või vigane",
+  "It's hard to use": "Seda on raske kasutada",
+  "Glad to hear! What would make it even better?": "Tore kuulda! Mis teeks selle veel paremaks?",
+  "Thanks! Can you tell us a bit more?": "Aitäh! Kas räägiksid veidi rohkem?"
 }

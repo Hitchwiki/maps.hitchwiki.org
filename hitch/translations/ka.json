@@ -1222,5 +1222,15 @@
   "From OpenStreetMap, not checked for hitchhiking.": "OpenStreetMap-დან, ავტოსადგურებისთვის არ არის შემოწმებული.",
   "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "კმ {km} ამ მარშრუტზე. თუ თქვენი მძღოლი შემდეგ გაჩერებამდე გადაუხვევს, სთხოვეთ აქ გადმოსვლა: საწვავისა და დასასვენებელ გაჩერებებზე გადმოსულმა მგზავრებმა შემდეგი მანქანა დაახლოებით 1.6-ჯერ უფრო ხშირად დაიჭირეს.",
   "Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.": "Trustroots-ის მასპინძლები დაინახავენ თქვენს მგზავრობებს და შეძლებენ დაგპატიჟონ, თუ Trustroots-ის პროფილში დაამატებთ თქვენს Hitchwiki Maps-ის სახელს ({name}).",
-  "Add it on Trustroots": "დაამატეთ Trustroots-ზე"
+  "Add it on Trustroots": "დაამატეთ Trustroots-ზე",
+  "Do you enjoy using Hitchwiki Maps?": "მოგწონს Hitchwiki Maps-ის გამოყენება?",
+  "Yeah!": "კი!",
+  "Not really": "არც ისე",
+  "What bothers you most?": "ყველაზე მეტად რა გაწუხებს?",
+  "I can't find good spots": "კარგ ადგილებს ვერ ვპოულობ",
+  "Info is missing or outdated": "ინფორმაცია აკლია ან მოძველებულია",
+  "It's slow or buggy": "ნელია ან შეცდომები აქვს",
+  "It's hard to use": "გამოყენება რთულია",
+  "Glad to hear! What would make it even better?": "გვიხარია! რა გახდიდა მას კიდევ უკეთესს?",
+  "Thanks! Can you tell us a bit more?": "მადლობა! ცოტა მეტს გვეტყვი?"
 }
