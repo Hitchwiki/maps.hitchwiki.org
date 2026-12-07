@@ -1222,5 +1222,15 @@
   "From OpenStreetMap, not checked for hitchhiking.": "Från OpenStreetMap, inte kontrollerad för liftning.",
   "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "km {km} på den här rutten. Om din förare svänger av före nästa stopp, be om att få bli avsläppt här: resenärer som släpps av vid bensin- och rastplatser fick nästa lift cirka 1,6 gånger så ofta.",
   "Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.": "Värdar på Trustroots kan se dina åkturer och bjuda in dig om du lägger till ditt Hitchwiki Maps-namn ({name}) i din Trustroots-profil.",
-  "Add it on Trustroots": "Lägg till det på Trustroots"
+  "Add it on Trustroots": "Lägg till det på Trustroots",
+  "Do you enjoy using Hitchwiki Maps?": "Gillar du att använda Hitchwiki Maps?",
+  "Yeah!": "Ja!",
+  "Not really": "Inte riktigt",
+  "What bothers you most?": "Vad stör dig mest?",
+  "I can't find good spots": "Jag hittar inga bra platser",
+  "Info is missing or outdated": "Info saknas eller är inaktuell",
+  "It's slow or buggy": "Den är långsam eller buggig",
+  "It's hard to use": "Den är svår att använda",
+  "Glad to hear! What would make it even better?": "Kul att höra! Vad skulle göra den ännu bättre?",
+  "Thanks! Can you tell us a bit more?": "Tack! Vill du berätta lite mer?"
 }

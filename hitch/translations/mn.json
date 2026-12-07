@@ -1222,5 +1222,15 @@
   "From OpenStreetMap, not checked for hitchhiking.": "OpenStreetMap-аас авсан, зочлох боломжийг шалгаагүй.",
   "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "Энэ чиглэлийн {km} км дээр. Хэрэв жолооч таныг дараагийн зогсоолоос өмнө буулгах бол энд бууна уу: шатахуун түгээх болон амралтын зогсоолд буусан хүмүүс дараагийн аяллаа ойролцоогоор 1.6x илүү олж авдаг байна.",
   "Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.": "Trustroots профайлдаа Hitchwiki Maps дээрх нэрээ ({name}) нэмбэл Trustroots-ийн гэрийн эзэд таны аялалуудыг харж, таныг урьж болно.",
-  "Add it on Trustroots": "Trustroots дээр нэмэх"
+  "Add it on Trustroots": "Trustroots дээр нэмэх",
+  "Do you enjoy using Hitchwiki Maps?": "Hitchwiki Maps ашиглах таалагдаж байна уу?",
+  "Yeah!": "Тийм!",
+  "Not really": "Тийм ч биш",
+  "What bothers you most?": "Юу хамгийн их саад болж байна вэ?",
+  "I can't find good spots": "Сайн цэг олж чадахгүй байна",
+  "Info is missing or outdated": "Мэдээлэл дутуу эсвэл хуучирсан",
+  "It's slow or buggy": "Удаан эсвэл алдаатай",
+  "It's hard to use": "Ашиглахад хэцүү",
+  "Glad to hear! What would make it even better?": "Баяртай байна! Юу үүнийг бүр илүү сайн болгох вэ?",
+  "Thanks! Can you tell us a bit more?": "Баярлалаа! Арай дэлгэрэнгүй хэлж өгөх үү?"
 }

@@ -917,8 +917,44 @@ window.__WEEKDAYS__ = {{ client_weekdays_json()|safe }};
 {# #254 slice 2 (Till's ask): "just let some free form feedback field pop up
    randomly infrequently after actions in the app." map.js maybeShowAmbientFeedback()
    unhides this at a low probability with a 60-day cooldown, after a real action. #}
+{# Till, 2026-12-07: "infrequently ask users if they enjoy using it with option yeah and
+   not really and follow ups to gather feedback ... like what bothers you most?" The
+   free-text-first version above got 445 shows, 8 opens and 0 notes in 28 days, so the
+   first step is now a one-tap answer and the text box only comes after it.
+   map.js setupEnjoyPrompt() drives the steps. #}
 <div id="ambient-feedback-wrap" hidden>
-    {{ feedback_widget("ambient", t("Enjoying the map? Tell us what is missing."), allow_email=(not is_logged_in), dismissible=true) }}
+    <div class="enjoy-prompt">
+        <button type="button" class="map-feedback-dismiss" aria-label="{{ t('Close') }}">&times;</button>
+        <div class="enjoy-step" data-step="ask">
+            <p class="map-feedback-prompt">{{ t("Do you enjoy using Hitchwiki Maps?") }}</p>
+            <div class="enjoy-choices">
+                <button type="button" class="enjoy-btn" data-answer="yes">{{ t("Yeah!") }}</button>
+                <button type="button" class="enjoy-btn" data-answer="no">{{ t("Not really") }}</button>
+            </div>
+        </div>
+        <div class="enjoy-step" data-step="reason" hidden>
+            <p class="map-feedback-prompt">{{ t("What bothers you most?") }}</p>
+            <div class="enjoy-reasons">
+                <button type="button" class="enjoy-btn" data-reason="spots">{{ t("I can't find good spots") }}</button>
+                <button type="button" class="enjoy-btn" data-reason="outdated">{{ t("Info is missing or outdated") }}</button>
+                <button type="button" class="enjoy-btn" data-reason="buggy">{{ t("It's slow or buggy") }}</button>
+                <button type="button" class="enjoy-btn" data-reason="confusing">{{ t("It's hard to use") }}</button>
+                <button type="button" class="enjoy-btn" data-reason="other">{{ t("Something else") }}</button>
+            </div>
+        </div>
+        <div class="enjoy-step" data-step="text" hidden>
+            <p class="map-feedback-prompt" data-for="yes" hidden>{{ t("Glad to hear! What would make it even better?") }}</p>
+            <p class="map-feedback-prompt" data-for="no" hidden>{{ t("Thanks! Can you tell us a bit more?") }}</p>
+            <textarea class="map-feedback-text" rows="3" maxlength="500"
+                      placeholder="{{ t('What worked, what did not, what is missing…') }}"></textarea>
+            {% if not is_logged_in %}
+            <input type="email" class="map-feedback-email" maxlength="120" autocomplete="email"
+                   placeholder="{{ t('Email (optional, only if you want a reply)') }}">
+            {% endif %}
+            <button type="button" class="map-feedback-send success-secondary-btn">{{ t("Send feedback") }}</button>
+        </div>
+        <p class="map-feedback-thanks" hidden>{{ t("Thank you — we read every note.") }}</p>
+    </div>
 </div>
 
 <div id="success-overlay" class="success-overlay" style="display: none;">

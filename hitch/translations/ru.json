@@ -1222,5 +1222,15 @@
   "From OpenStreetMap, not checked for hitchhiking.": "Данные из OpenStreetMap, не проверены на пригодность для автостопа.",
   "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "км {km} на этом маршруте. Если водитель свернёт до следующей остановки, попросите высадить вас здесь: у высаженных на заправках и зонах отдыха следующая машина появлялась примерно в 1,6 раза чаще.",
   "Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.": "Хозяева на Trustroots смогут видеть ваши поездки и пригласить вас, если вы добавите своё имя в Hitchwiki Maps ({name}) в профиль Trustroots.",
-  "Add it on Trustroots": "Добавить в Trustroots"
+  "Add it on Trustroots": "Добавить в Trustroots",
+  "Do you enjoy using Hitchwiki Maps?": "Тебе нравится пользоваться Hitchwiki Maps?",
+  "Yeah!": "Да!",
+  "Not really": "Не очень",
+  "What bothers you most?": "Что тебе мешает больше всего?",
+  "I can't find good spots": "Не могу найти хорошие места",
+  "Info is missing or outdated": "Информации нет или она устарела",
+  "It's slow or buggy": "Медленно или с ошибками",
+  "It's hard to use": "Сложно пользоваться",
+  "Glad to hear! What would make it even better?": "Рады слышать! Что сделало бы его ещё лучше?",
+  "Thanks! Can you tell us a bit more?": "Спасибо! Можешь рассказать чуть подробнее?"
 }

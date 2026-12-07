@@ -4633,13 +4633,87 @@ function maybeShowAmbientFeedback(trigger) {
   try {
     localStorage.setItem(AMBIENT_FEEDBACK_KEY, String(Date.now()));
   } catch (e) {}
-  const rootEl = wrap.querySelector(".map-feedback");
-  setupMapFeedback(rootEl, "ambient-" + trigger);
+  setupEnjoyPrompt(wrap, trigger);
   wrap.hidden = false;
   hmTrack("map_feedback_ambient_shown", { trigger: trigger });
-  const dismiss = wrap.querySelector(".map-feedback-dismiss");
+}
+
+// Till, 2026-12-07: ask "do you enjoy using it?" with Yeah / Not really, then follow up
+// ("what bothers you most?"). The free-text-first popup this replaces got 445 shows,
+// 8 opens and 0 notes in 28 days, so every step before the text box is one tap, and
+// each tap is its own analytics event: the answers count even if nobody types a word.
+// Typed notes go to /log-feedback under an "ambient-enjoy-<answer>[-<reason>]" source
+// (the "ambient-" prefix is already accepted there), so feedback.csv says which
+// answer a note belongs to.
+function setupEnjoyPrompt(wrap, trigger) {
+  const root = wrap.querySelector(".enjoy-prompt");
+  if (!root) return;
+  const steps = {};
+  root.querySelectorAll(".enjoy-step").forEach(function (el) {
+    steps[el.dataset.step] = el;
+  });
+  const text = root.querySelector(".map-feedback-text");
+  const email = root.querySelector(".map-feedback-email");
+  const send = root.querySelector(".map-feedback-send");
+  const thanks = root.querySelector(".map-feedback-thanks");
+  const dismiss = root.querySelector(".map-feedback-dismiss");
+  let answer = "";
+  let reason = "";
+  let step = "ask";
+  function show(name) {
+    step = name;
+    Object.keys(steps).forEach(function (k) {
+      steps[k].hidden = k !== name;
+    });
+    if (thanks) thanks.hidden = name !== "thanks";
+  }
+  // Reset: the wrap is reused if the popup ever shows twice in one page life.
+  if (text) text.value = "";
+  if (email) email.value = "";
+  show("ask");
+
+  root.querySelectorAll("[data-answer]").forEach(function (btn) {
+    btn.onclick = function () {
+      answer = btn.dataset.answer;
+      hmTrack("map_enjoy_answered", { answer: answer, trigger: trigger });
+      if (answer === "no") {
+        show("reason");
+        return;
+      }
+      steps.text.querySelectorAll("[data-for]").forEach(function (p) {
+        p.hidden = p.dataset.for !== "yes";
+      });
+      show("text");
+    };
+  });
+  root.querySelectorAll("[data-reason]").forEach(function (btn) {
+    btn.onclick = function () {
+      reason = btn.dataset.reason;
+      hmTrack("map_enjoy_reason", { reason: reason });
+      steps.text.querySelectorAll("[data-for]").forEach(function (p) {
+        p.hidden = p.dataset.for !== "no";
+      });
+      show("text");
+      if (text) text.focus();
+    };
+  });
+  if (send)
+    send.onclick = function () {
+      const note = text ? text.value.trim().slice(0, 500) : "";
+      if (!note) return;
+      const addr = email ? email.value.trim().slice(0, 120) : "";
+      const source = "ambient-enjoy-" + answer + (reason ? "-" + reason : "");
+      hmTrack("map_feedback_submitted", { source: source, chars: note.length, text: note, has_email: !!addr });
+      postMapFeedback(source, note, addr);
+      show("thanks");
+      setTimeout(function () {
+        wrap.hidden = true;
+      }, 2500);
+    };
   if (dismiss)
     dismiss.onclick = function () {
+      // Which step people bail at says whether the follow-up is too much to ask.
+      if (step !== "thanks") hmTrack("map_enjoy_dismissed", { step: step, answer: answer });
       wrap.hidden = true;
     };
 }

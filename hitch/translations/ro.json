@@ -1222,5 +1222,15 @@
   "From OpenStreetMap, not checked for hitchhiking.": "De la OpenStreetMap, nu a fost verificat pentru autostop.",
   "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "km {km} pe această rută. Dacă șoferul tău coboară înainte de următoarea oprire, cere să fii lăsat aici: cei lăsați la benzinării și locuri de odihnă au primit o nouă cursă de aproximativ 1,6x mai des.",
   "Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.": "Gazdele de pe Trustroots îți pot vedea călătoriile și te pot invita dacă adaugi numele tău de pe Hitchwiki Maps ({name}) în profilul tău Trustroots.",
-  "Add it on Trustroots": "Adaugă-l pe Trustroots"
+  "Add it on Trustroots": "Adaugă-l pe Trustroots",
+  "Do you enjoy using Hitchwiki Maps?": "Îți place să folosești Hitchwiki Maps?",
+  "Yeah!": "Da!",
+  "Not really": "Nu prea",
+  "What bothers you most?": "Ce te deranjează cel mai mult?",
+  "I can't find good spots": "Nu găsesc locuri bune",
+  "Info is missing or outdated": "Informațiile lipsesc sau sunt învechite",
+  "It's slow or buggy": "E lent sau are erori",
+  "It's hard to use": "E greu de folosit",
+  "Glad to hear! What would make it even better?": "Ne bucurăm! Ce l-ar face și mai bun?",
+  "Thanks! Can you tell us a bit more?": "Mulțumim! Ne poți spune puțin mai mult?"
 }

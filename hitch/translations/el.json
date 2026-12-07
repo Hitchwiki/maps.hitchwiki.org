@@ -1222,5 +1222,15 @@
   "From OpenStreetMap, not checked for hitchhiking.": "Από το OpenStreetMap, χωρίς έλεγχο για οτοστόπ.",
   "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "χλμ {km} σε αυτή τη διαδρομή. Αν ο οδηγός σας στρίψει πριν την επόμενη στάση, ζητήστε να κατέβετε εδώ: όσοι αφήνονται σε πρατήρια καυσίμων και στάσεις ανάπαυσης βρίσκουν την επόμενη διαδρομή περίπου 1,6 φορές συχνότερα.",
   "Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.": "Οι οικοδεσπότες στο Trustroots μπορούν να δουν τις διαδρομές σας και να σας προσκαλέσουν, αν προσθέσετε το όνομά σας στο Hitchwiki Maps ({name}) στο προφίλ σας στο Trustroots.",
-  "Add it on Trustroots": "Προσθέστε το στο Trustroots"
+  "Add it on Trustroots": "Προσθέστε το στο Trustroots",
+  "Do you enjoy using Hitchwiki Maps?": "Σου αρέσει να χρησιμοποιείς το Hitchwiki Maps;",
+  "Yeah!": "Ναι!",
+  "Not really": "Όχι ιδιαίτερα",
+  "What bothers you most?": "Τι σε ενοχλεί περισσότερο;",
+  "I can't find good spots": "Δεν βρίσκω καλά σημεία",
+  "Info is missing or outdated": "Οι πληροφορίες λείπουν ή είναι παλιές",
+  "It's slow or buggy": "Είναι αργό ή έχει σφάλματα",
+  "It's hard to use": "Είναι δύσκολο στη χρήση",
+  "Glad to hear! What would make it even better?": "Χαιρόμαστε! Τι θα το έκανε ακόμα καλύτερο;",
+  "Thanks! Can you tell us a bit more?": "Ευχαριστούμε! Μπορείς να μας πεις λίγο περισσότερα;"
 }

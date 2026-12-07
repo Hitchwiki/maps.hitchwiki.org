@@ -1222,5 +1222,15 @@
   "From OpenStreetMap, not checked for hitchhiking.": "Iz OpenStreetMapa, nije provjereno za autostop.",
   "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "km {km} na ovoj ruti. Ako se vaš vozač isključuje prije sljedeće točke, zamolite da vas izbaci ovdje: putnici ispušteni na benzinskim postajama i odmorištima dobili su sljedeću vožnju otprilike 1,6 puta češće.",
   "Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.": "Domaćini na Trustrootsu mogu vidjeti vaše vožnje i pozvati vas ako svoje ime s Hitchwiki Mapsa ({name}) dodate u svoj Trustroots profil.",
-  "Add it on Trustroots": "Dodajte ga na Trustroots"
+  "Add it on Trustroots": "Dodajte ga na Trustroots",
+  "Do you enjoy using Hitchwiki Maps?": "Voliš li koristiti Hitchwiki Maps?",
+  "Yeah!": "Da!",
+  "Not really": "Baš i ne",
+  "What bothers you most?": "Što te najviše smeta?",
+  "I can't find good spots": "Ne mogu naći dobra mjesta",
+  "Info is missing or outdated": "Informacije nedostaju ili su zastarjele",
+  "It's slow or buggy": "Sporo je ili ima greške",
+  "It's hard to use": "Teško se koristi",
+  "Glad to hear! What would make it even better?": "Drago nam je! Što bi ga učinilo još boljim?",
+  "Thanks! Can you tell us a bit more?": "Hvala! Možeš li nam reći malo više?"
 }

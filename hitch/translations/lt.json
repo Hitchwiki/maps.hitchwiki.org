@@ -1222,5 +1222,15 @@
   "From OpenStreetMap, not checked for hitchhiking.": "Iš OpenStreetMap, netikrinta dėl autostopo.",
   "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "{km} km šiame maršrute. Jei vairuotojas sustos anksčiau nei kita stotelė, paprašykite čia išleisti: keleiviai, išleisti degalinėse ir poilsio zonose, kitą pavėžėjimą gavo maždaug 1,6 karto dažniau.",
   "Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.": "Trustroots šeimininkai matys jūsų keliones ir galės jus pakviesti, jei į savo Trustroots profilį įrašysite savo Hitchwiki Maps vardą ({name}).",
-  "Add it on Trustroots": "Pridėti Trustroots"
+  "Add it on Trustroots": "Pridėti Trustroots",
+  "Do you enjoy using Hitchwiki Maps?": "Ar tau patinka naudotis Hitchwiki Maps?",
+  "Yeah!": "Taip!",
+  "Not really": "Nelabai",
+  "What bothers you most?": "Kas tau labiausiai trukdo?",
+  "I can't find good spots": "Nerandu gerų vietų",
+  "Info is missing or outdated": "Trūksta informacijos arba ji pasenusi",
+  "It's slow or buggy": "Lėta arba su klaidomis",
+  "It's hard to use": "Sunku naudotis",
+  "Glad to hear! What would make it even better?": "Malonu girdėti! Kas padarytų ją dar geresnę?",
+  "Thanks! Can you tell us a bit more?": "Ačiū! Gal gali papasakoti šiek tiek daugiau?"
 }

@@ -1222,5 +1222,15 @@
   "From OpenStreetMap, not checked for hitchhiking.": "OpenStreetMapről származik, stoppolás szempontjából nincs ellenőrizve.",
   "km {km} on this route. If your driver turns off before the next stop, ask to be let out here: riders let out at fuel and rest stops got a next ride about 1.6x as often.": "{km}. km-nél ezen az útvonalon. Ha a sofőröd a következő megálló előtt letér, kérj itt kiszállást: akik benzinkútnál vagy pihenőhelyen szálltak ki, körülbelül 1,6-szor olyan gyakran kaptak következő fuart.",
   "Hosts on Trustroots can see your rides and invite you over if you add your Hitchwiki Maps name ({name}) to your Trustroots profile.": "A Trustroots vendéglátói látják az utazásaidat és meghívhatnak, ha hozzáadod a Hitchwiki Maps-nevedet ({name}) a Trustroots-profilodhoz.",
-  "Add it on Trustroots": "Add hozzá a Trustrootson"
+  "Add it on Trustroots": "Add hozzá a Trustrootson",
+  "Do you enjoy using Hitchwiki Maps?": "Szívesen használod a Hitchwiki Maps-et?",
+  "Yeah!": "Igen!",
+  "Not really": "Nem igazán",
+  "What bothers you most?": "Mi zavar a legjobban?",
+  "I can't find good spots": "Nem találok jó helyeket",
+  "Info is missing or outdated": "Hiányzó vagy elavult információk",
+  "It's slow or buggy": "Lassú vagy hibás",
+  "It's hard to use": "Nehéz használni",
+  "Glad to hear! What would make it even better?": "Örülünk! Mitől lenne még jobb?",
+  "Thanks! Can you tell us a bit more?": "Köszönjük! Elmondanád egy kicsit részletesebben?"
 }
